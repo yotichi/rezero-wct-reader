@@ -6,6 +6,8 @@ A [Tampermonkey](https://www.tampermonkey.net/) userscript that turns the Re:Zer
 
 *Español más abajo.*
 
+![Index with the WCT-style layout and sidebar](screenshots/index.png)
+
 ## Features
 
 - **WCT-style layout** for the index and chapters, with light and dark themes and adjustable font size, line height and width.
@@ -16,6 +18,38 @@ A [Tampermonkey](https://www.tampermonkey.net/) userscript that turns the Re:Zer
 - **Your own sources:** linked or copied folders, a server with a file listing, a GitHub repository, a site with a chapter index, a URL template, or a list of arc covers. Supported formats are Markdown, TXT, HTML, PDF (including compilations of several chapters) and EPUB. A file is only read when you open its chapter, and you can pick between several sources or the Japanese raw.
 - **syosetu's ads** stay in the layout, in the same spots as on the original page, because syosetu hosts the novel for free. This can be turned off in the settings.
 - **Interface** in English or Spanish.
+
+## Screenshots
+
+**"Watched the anime?" cards and arc navigation**
+![Anime cards and arc list](screenshots/anime-and-arcs.png)
+
+**Arc page:** every episode of the arc, plus its cover image if you set one
+![Arc page](screenshots/arc-page.png)
+
+**A chapter in the Japanese raw.** Pick the raw, one of your sources, or search for a file by hand
+![Chapter in raw](screenshots/chapter-raw.png)
+![Source picker](screenshots/source-picker.png)
+
+**Translating the raw inside the chapter**, with the engine of your choice
+![Translation engines](screenshots/chapter-engines.png)
+![Translated raw](screenshots/chapter-raw-translated.png)
+
+**Reading one of your own sources**, with a link to read it on the translator's site
+![Own source](screenshots/chapter-own-source.png)
+
+**📚 marks** on episodes that exist in your sources
+![Source badges](screenshots/index-source-badges.png)
+
+**Settings** and the **types of source** you can add
+![Settings](screenshots/settings.png)
+![Source types](screenshots/source-types.png)
+
+## Note on permissions
+
+When a source is on a website, Tampermonkey asks the first time whether the script may connect to that site. Choose **"Always allow domain"** so it doesn't ask again.
+
+![Tampermonkey permission dialog](screenshots/tampermonkey-permission.png)
 
 ## Privacy
 
@@ -47,5 +81,7 @@ Script de Tampermonkey que convierte la página de la novela web de Re:Zero en *
 - Traducción dentro del capítulo (al pulsar, al ir leyendo o todo), que se puede detener y quitar.
 - Fuentes propias (carpetas, servidor, GitHub, web, PDF, EPUB…) y raw japonés.
 - Los anuncios de syosetu se mantienen dentro del diseño.
+
+Las capturas están más arriba, en **Screenshots**. La primera vez que una fuente esté en un sitio web, Tampermonkey te preguntará si el script puede conectarse a ese sitio: elige **«Siempre permitir dominio»**.
 
 Tus claves y traducciones se quedan en tu navegador. El script no incluye ni recomienda fuentes de traducción: tú agregas las tuyas. Es un proyecto no oficial, sin relación con syosetu, el autor, las editoriales ni Witch Cult Translations.
