@@ -2,7 +2,7 @@
 // @name         Syosetu → Witch Cult Reader (translation + WCT style)
 // @name:es      Syosetu → Witch Cult Reader (traducción + estilo WCT)
 // @namespace    https://github.com/yotichi/rezero-wct-reader
-// @version      1.16.2
+// @version      1.16.3
 // @description  Restyles ncode.syosetu.com like the old Witch Cult Translations site and translates the index and chapters into any language (free Google, DeepL, or AI with your own key). Can use your own translations (folders, EPUB, PDF, Markdown, GitHub, web).
 // @description:es Rediseña ncode.syosetu.com al estilo del antiguo Witch Cult Translations y traduce índice y capítulos a cualquier idioma (Google gratis, DeepL o IA con tu clave). Puede usar tus propias traducciones (carpetas, EPUB, PDF, Markdown, GitHub, web).
 // @author       yotichi
@@ -352,7 +352,7 @@
     'Este archivo tiene varias secciones. ¿Cuál corresponde a este episodio?': 'This file has several sections. Which one is this episode?',
     'Traducir este capítulo': 'Translate this chapter', 'Cuándo traducir': 'When to translate', 'Idioma': 'Language',
     'Al pulsar': 'On demand', 'Al ir leyendo': 'As I read', 'Todo al abrir': 'All on open',
-    'Traducir capítulo': 'Translate chapter', '¿Viste el anime?': 'Watched the anime?', 'Retoma la historia justo donde terminó tu temporada.': 'Pick up the story right where your season ended.', 'Portadas de arcos (sólo imágenes)': 'Arc covers (images only)', 'Lista': 'List', 'o un archivo de lista en la web': 'or a list file on the web', 'Editar la lista de portadas': 'Edit the cover list', 'Guardar portadas': 'Save covers', 'Portadas': 'Covers',
+    'Traducir capítulo': 'Translate chapter', 'Ver original': 'Show original', 'Ver traducción': 'Show translation', '📜 Ver original': '📜 Show original', '¿Viste el anime?': 'Watched the anime?', 'Retoma la historia justo donde terminó tu temporada.': 'Pick up the story right where your season ended.', 'Portadas de arcos (sólo imágenes)': 'Arc covers (images only)', 'Lista': 'List', 'o un archivo de lista en la web': 'or a list file on the web', 'Editar la lista de portadas': 'Edit the cover list', 'Guardar portadas': 'Save covers', 'Portadas': 'Covers',
     'Escribe al menos una línea (p. ej. «6 = https://…/arc6.jpg») o la dirección de un archivo de lista.': 'Write at least one line (e.g. “6 = https://…/arc6.jpg”) or the address of a list file.', '🖼 Imagen del arco…': '🖼 Arc image…', 'Dirección de la imagen (https://…):': 'Image address (https://…):', 'Últimas subidas': 'Recent Posts', 'Ocultar títulos': 'Hide Titles', 'Buscar': 'Search', 'Ej.: 6-29, 50, #403, Rem…': 'E.g.: 6-29, 50, #403, Rem…', 'Sin resultados.': 'No results.', 'Cargando…': 'Loading…', 'Barra lateral (buscador y últimas subidas)': 'Sidebar (search and recent posts)', 'Arcos:': 'Arcs:', 'Índice completo': 'Full index', 'Ver todo el arco': 'See the whole arc', 'Cargando índice…': 'Loading index…', '⏸ Detener': '⏸ Stop', '▶ Traducir al ir leyendo': '▶ Translate as I read', '▶ Seguir traduciendo al leer': '▶ Resume translating as I read', 'Dejar de traducir (lo ya traducido se queda)': 'Stop translating (what is already translated stays)', 'Traducir el resto': 'Translate the rest', '✓ Traducido': '✓ Translated', 'Traduciendo…': 'Translating…',
     'Quitar traducción': 'Remove translation', 'Volver al texto original y borrar lo guardado de este capítulo': 'Go back to the original text and delete what was saved for this chapter',
     'Esta fuente está configurada como «tal cual»: sólo se traduce si pulsas el botón.': 'This source is set to “as is”: it is only translated when you press the button.',
@@ -3108,7 +3108,7 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
         items: lines, cacheKey: S.keepTr ? cacheKey() : null, sl: 'ja',
         apply: (i, tr) => fill({ [i]: tr }, [i]),
         mark: (i, on) => { const n = nodes.get(i); if (n) n.classList.toggle('pending', on); },
-        onState: (st) => { if (view === 'mt') drawBar(st); },
+        onState: (st) => { if (view === 'mt' || view === 'raw') drawBar(st); },
       });
     }
     const activeTC = () => (view === 'source' ? srcTC : view === 'raw' ? null : mtTC);
@@ -3135,12 +3135,7 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
     const PROV = [['google', 'Google Translate'], ['deepl', 'DeepL'], ['openai', 'IA (OpenAI compatible)'], ['anthropic', 'Claude (Anthropic)'], ['deepseek', 'DeepSeek']];
     const hasKey = (p) => p === 'google' || (p === 'deepl' && S.deeplKey) || (p === 'openai' && S.llmKey) || (p === 'anthropic' && S.anthKey) || (p === 'deepseek' && S.dsKey);
     function drawBar(st) {
-      const tc = activeTC();
-      if (view === 'raw') {
-        bar.innerHTML = `<span>📜</span><span>Mostrando el texto original en japonés (raw).</span><span class="sp"></span>
-          <button data-tb="back" class="sec">Volver a la traducción</button>`;
-        return;
-      }
+      const tc = activeTC() || (view === 'raw' ? mtTC : null);   // en el raw se traduce el propio japonés
       if (view === 'source' && !srcTC) { bar.innerHTML = `<span>🌐 ${esc(barMsg || 'Cargando tu fuente…')}</span><span class="sp"></span><button data-tb="raw" class="raw" title="Ver el texto japonés original">📜 Raw</button>`; return; }
       st = st || (tc ? null : { total: 0, left: 0 });
       if (!st && tc) { tc.state(); return; }
@@ -3157,10 +3152,10 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
         <span class="sp"></span>
         <span class="prog ${st.error ? 'err' : ''}">${st.wait ? `⏳ Google pidió una pausa; sigo en ${st.wait} s…` : st.error ? '⚠ ' + esc(st.error) : st.running ? `Traduciendo… ${st.total - st.left}/${st.total}` : st.total && st.left < st.total ? `${st.total - st.left}/${st.total} traducidos` : ''}</span>
         ${view === 'source' && (srcNote || !srcAuto) ? `<span class="prog" style="flex-basis:100%">${srcNote ? `<span>${esc(srcNote)}</span> ` : ''}${!srcAuto ? '<span>Esta fuente está configurada como «tal cual»: sólo se traduce si pulsas el botón.</span>' : ''}</span>` : ''}
-        <button data-tb="raw" class="raw" title="Ver el texto japonés original">📜 Raw</button>
+        ${view === 'raw' ? '' : `<button data-tb="raw" class="raw" title="Ver el texto japonés original">📜 ${view === 'mt' ? 'Ver original' : 'Raw'}</button>`}
         ${st.total && st.left < st.total && !st.running ? '<button data-tb="clear" class="sec" title="Volver al texto original y borrar lo guardado de este capítulo">Quitar traducción</button>' : ''}
         ${(st.running || st.lazy) && st.left ? '<button data-tb="stop" class="sec" title="Dejar de traducir (lo ya traducido se queda)">⏸ Detener</button>' : ''}
-        <button data-tb="go" ${st.running || doneAll ? 'disabled' : ''}>${doneAll ? '✓ Traducido' : st.running ? 'Traduciendo…'
+        <button data-tb="go" ${st.running || (doneAll && view !== 'raw') ? 'disabled' : ''}>${doneAll ? (view === 'raw' ? 'Ver traducción' : '✓ Traducido') : st.running ? 'Traduciendo…'
           : S.trMode === 'scroll' && !st.lazy ? (st.left < st.total ? '▶ Seguir traduciendo al leer' : '▶ Traducir al ir leyendo')
           : (st.left < st.total ? 'Traducir el resto' : 'Traducir capítulo')}</button>`;
     }
@@ -3196,6 +3191,7 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
       if (e.target.closest('[data-tb="back"]')) { setView(srcHit && prevView === 'source' ? 'source' : 'mt'); return; }
       if (e.target.closest('[data-tb="stop"]')) { arm(false); activeTC()?.pause(); return; }
       if (!e.target.closest('[data-tb="go"]')) return;
+      if (view === 'raw') setView('mt');   // traducir el raw: se muestra su traducción, el selector sigue en «Raw»
       const tc = activeTC(); if (!tc) return;
       cleared = false;
       if (S.mode === 'orig' && view === 'mt') { S.mode = 'tr'; save(); applyView(); }
@@ -3219,8 +3215,8 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
       root.classList.toggle('view-source', v === 'source');
       root.classList.toggle('view-raw', v === 'raw');
       const pickSel = $('.wct-src-pick', banner);
-      if (pickSel) pickSel.value = v === 'raw' ? 'raw' : String(Math.max(0, cands.indexOf(srcHit)));
-      $$('button[data-v]', banner).forEach((b) => b.classList.toggle('on', b.dataset.v === v));
+      if (pickSel) pickSel.value = v === 'raw' || v === 'mt' ? 'raw' : String(Math.max(0, cands.indexOf(srcHit)));
+      $$('button[data-v]', banner).forEach((b) => b.classList.toggle('on', b.dataset.v === (v === 'mt' ? 'raw' : v)));
       applyTitle();
       applyMode();
     }
@@ -3236,15 +3232,15 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
       banner.hidden = false;
       // El raw (japonés original de syosetu) es una opción más, como otra fuente
       const sel = cands.length
-        ? `<select class="wct-src-pick" title="Elegir fuente">${cands.map((c, i) => `<option value="${i}" ${view !== 'raw' && c === srcHit ? 'selected' : ''}>${esc(candLabel(c))}</option>`).join('')}<option value="raw" ${view === 'raw' ? 'selected' : ''}>📜 Raw — japonés original (syosetu)</option></select>`
+        ? `<select class="wct-src-pick" title="Elegir fuente">${cands.map((c, i) => `<option value="${i}" ${view === 'source' && c === srcHit ? 'selected' : ''}>${esc(candLabel(c))}</option>`).join('')}<option value="raw" ${view !== 'source' ? 'selected' : ''}>📜 Raw — japonés original (syosetu)</option></select>`
         : (note ? '' : '<span>No encontré este capítulo en tus fuentes.</span>');
-      const orig = srcHit && view !== 'raw' ? originalPage(srcHit.src, srcHit.doc) : '';
+      const orig = srcHit && view === 'source' ? originalPage(srcHit.src, srcHit.doc) : '';
       banner.innerHTML = `<span>📚</span>${sel}<span class="sp"></span>
         ${orig ? `<a class="wct-src-orig" href="${esc(orig)}" target="_blank" rel="noopener" title="Abrir este capítulo en el sitio de la traducción">↗ Leer en su sitio</a>` : ''}
-        ${srcHit ? '<button data-v="source">Mi fuente</button>' : ''}<button data-v="raw">Raw</button><button data-v="mt">Traducción automática</button>
+        ${srcHit || cands.length ? '<button data-v="source">Mi fuente</button>' : ''}<button data-v="raw">Raw</button>
         <button data-find="1" title="Buscar el archivo a mano">🔍 Buscar archivo</button>
         ${note ? `<div class="wct-src-note">${note}</div>` : ''}`;
-      $$('button[data-v]', banner).forEach((b) => b.classList.toggle('on', b.dataset.v === view));
+      $$('button[data-v]', banner).forEach((b) => b.classList.toggle('on', b.dataset.v === (view === 'mt' ? 'raw' : view)));
     }
     async function showSource(hit, force) {
       const token = ++loadToken;
@@ -3456,7 +3452,10 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
         status('');
         cands = found;
         if (!cands.length) { drawBanner(); kick(); return; }
-        if (GM_getValue(pickKey(d.num), null) === 'raw') { drawBanner(); setView('raw'); return; }   // eligió el raw: no se abre la fuente
+        if (GM_getValue(pickKey(d.num), null) === 'raw') {   // eligió el raw: no se abre la fuente
+          const hasTr = mtTC && mtTC.left() < lines.filter((l) => l && l.trim()).length;
+          drawBanner(); setView(hasTr ? 'mt' : 'raw'); return;
+        }
         await useCandidate(0, false);
         if (once) activeTC()?.all();
       }).catch((e) => { console.error('[WCT]', e); status(''); drawBanner(); kick(); });
