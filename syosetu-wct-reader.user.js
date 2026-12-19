@@ -2,7 +2,7 @@
 // @name         Syosetu → Witch Cult Reader (translation + WCT style)
 // @name:es      Syosetu → Witch Cult Reader (traducción + estilo WCT)
 // @namespace    https://github.com/yotichi/rezero-wct-reader
-// @version      1.16.4
+// @version      1.17.0
 // @description  Restyles ncode.syosetu.com like the old Witch Cult Translations site and translates the index and chapters into any language (free Google, DeepL, or AI with your own key). Can use your own translations (folders, EPUB, PDF, Markdown, GitHub, web).
 // @description:es Rediseña ncode.syosetu.com al estilo del antiguo Witch Cult Translations y traduce índice y capítulos a cualquier idioma (Google gratis, DeepL o IA con tu clave). Puede usar tus propias traducciones (carpetas, EPUB, PDF, Markdown, GitHub, web).
 // @author       yotichi
@@ -99,6 +99,8 @@
     fontSize: 19,
     width: 760,
     lineHeight: 1.85,
+    // Opciones de lectura (panel estilo WCT, engranaje inferior izquierdo)
+    reader: { size: 'default', font: 'default', leading: 'default', spacing: 'default', tracking: 'default', align: 'default', images: 'show', titles: false },
     autoTranslate: true,    // títulos del índice
     trMode: 'manual',
     keepTr: true,
@@ -352,7 +354,13 @@
     'Este archivo tiene varias secciones. ¿Cuál corresponde a este episodio?': 'This file has several sections. Which one is this episode?',
     'Traducir este capítulo': 'Translate this chapter', 'Cuándo traducir': 'When to translate', 'Idioma': 'Language',
     'Al pulsar': 'On demand', 'Al ir leyendo': 'As I read', 'Todo al abrir': 'All on open',
-    'Traducir capítulo': 'Translate chapter', 'Una línea por arco: «número = dirección de la imagen» (también vale «Arco 6: …»). El archivo en la web puede ser un .txt así o un JSON {"6": "https://…"}; sus rutas relativas se toman desde el propio archivo. Esta fuente no trae capítulos: sólo pone la imagen de cada arco. Puedes editarla después con ✎.': 'One line per arc: “number = image address” (“Arc 6: …” also works). The file on the web can be a .txt like that or a JSON {"6": "https://…"}; its relative paths are taken from the file itself. This source has no chapters: it only sets the image of each arc. You can edit it later with ✎.', 'Ver original': 'Show original', 'Ver traducción': 'Show translation', '📜 Ver original': '📜 Show original', '¿Viste el anime?': 'Watched the anime?', 'Retoma la historia justo donde terminó tu temporada.': 'Pick up the story right where your season ended.', 'Portadas de arcos (sólo imágenes)': 'Arc covers (images only)', 'Lista': 'List', 'o un archivo de lista en la web': 'or a list file on the web', 'Editar la lista de portadas': 'Edit the cover list', 'Guardar portadas': 'Save covers', 'Portadas': 'Covers',
+    'Traducir capítulo': 'Translate chapter', 'Opciones de lectura': 'Reading options', 'Texto': 'Text', 'Estilo de lectura': 'Reading style', 'Predeterminado': 'Default', 'Cómodo': 'Comfortable', 'Letra grande': 'Large print', 'Para dislexia': 'Dyslexia friendly', 'Compacto': 'Compact',
+    'Tamaño de texto': 'Text size', 'Fuente': 'Font', 'Predeterminada': 'Default', 'Ajuste fino': 'Fine tune', 'Interlineado': 'Line height', 'Ajustado': 'Snug', 'Amplio': 'Roomy', 'Muy amplio': 'Loose',
+    'Espaciado entre párrafos': 'Paragraph spacing', 'Espaciado entre letras': 'Letter spacing', 'Ancho': 'Wide', 'Alineación': 'Alignment', 'Del tema': 'Theme', 'Izquierda': 'Left', 'Justificado': 'Justified',
+    'Evitar spoilers': 'Avoid spoilers', 'Imágenes': 'Images', 'Mostrar todas': 'Show all', 'Ocultar la primera': 'Hide first', 'Ocultar todas': 'Hide all',
+    'Las imágenes ocultas se ven borrosas. Toca una para verla hasta que salgas de la página.': 'Hidden images are blurred. Tap one to show it until you leave the page.',
+    'Ocultar títulos en Últimas subidas': 'Hide titles in Recent Posts', 'Tema': 'Theme', 'Sistema': 'System', 'Claro': 'Light', 'Oscuro': 'Dark', 'Restablecer todo': 'Reset everything', 'Cerrar': 'Close',
+    'Tamaño de letra, fuente, interlineado y más: en «Opciones de lectura» (engranaje de abajo a la izquierda).': 'Text size, font, line height and more: in “Reading options” (gear at the bottom left).', 'Una línea por arco: «número = dirección de la imagen» (también vale «Arco 6: …»). El archivo en la web puede ser un .txt así o un JSON {"6": "https://…"}; sus rutas relativas se toman desde el propio archivo. Esta fuente no trae capítulos: sólo pone la imagen de cada arco. Puedes editarla después con ✎.': 'One line per arc: “number = image address” (“Arc 6: …” also works). The file on the web can be a .txt like that or a JSON {"6": "https://…"}; its relative paths are taken from the file itself. This source has no chapters: it only sets the image of each arc. You can edit it later with ✎.', 'Ver original': 'Show original', 'Ver traducción': 'Show translation', '📜 Ver original': '📜 Show original', '¿Viste el anime?': 'Watched the anime?', 'Retoma la historia justo donde terminó tu temporada.': 'Pick up the story right where your season ended.', 'Portadas de arcos (sólo imágenes)': 'Arc covers (images only)', 'Lista': 'List', 'o un archivo de lista en la web': 'or a list file on the web', 'Editar la lista de portadas': 'Edit the cover list', 'Guardar portadas': 'Save covers', 'Portadas': 'Covers',
     'Escribe al menos una línea (p. ej. «6 = https://…/arc6.jpg») o la dirección de un archivo de lista.': 'Write at least one line (e.g. “6 = https://…/arc6.jpg”) or the address of a list file.', '🖼 Imagen del arco…': '🖼 Arc image…', 'Dirección de la imagen (https://…):': 'Image address (https://…):', 'Últimas subidas': 'Recent Posts', 'Ocultar títulos': 'Hide Titles', 'Buscar': 'Search', 'Ej.: 6-29, 50, #403, Rem…': 'E.g.: 6-29, 50, #403, Rem…', 'Sin resultados.': 'No results.', 'Cargando…': 'Loading…', 'Barra lateral (buscador y últimas subidas)': 'Sidebar (search and recent posts)', 'Arcos:': 'Arcs:', 'Índice completo': 'Full index', 'Ver todo el arco': 'See the whole arc', 'Cargando índice…': 'Loading index…', '⏸ Detener': '⏸ Stop', '▶ Traducir al ir leyendo': '▶ Translate as I read', '▶ Seguir traduciendo al leer': '▶ Resume translating as I read', 'Dejar de traducir (lo ya traducido se queda)': 'Stop translating (what is already translated stays)', 'Traducir el resto': 'Translate the rest', '✓ Traducido': '✓ Translated', 'Traduciendo…': 'Translating…',
     'Quitar traducción': 'Remove translation', 'Volver al texto original y borrar lo guardado de este capítulo': 'Go back to the original text and delete what was saved for this chapter',
     'Esta fuente está configurada como «tal cual»: sólo se traduce si pulsas el botón.': 'This source is set to “as is”: it is only translated when you press the button.',
@@ -2398,6 +2406,47 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
   box-shadow:0 2px 10px rgba(0,0,0,.3); }
 #wct-root .wct-fab:hover { color:var(--wct-link); }
 #wct-root .wct-fab.l { left:18px; } #wct-root .wct-fab.r { right:18px; }
+#wct-root .wct-fab.on { outline:2px solid var(--wct-link); outline-offset:2px; }
+/* Panel «Opciones de lectura» */
+#wct-root .wct-ropts { position:fixed; left:18px; bottom:76px; width:min(350px, calc(100vw - 36px)); max-height:calc(100vh - 110px); z-index:60;
+  display:flex; flex-direction:column; background:var(--wct-bg); border:1px solid var(--wct-line); border-radius:6px; box-shadow:0 10px 30px rgba(0,0,0,.45);
+  font-family:Lora, Georgia, serif; font-size:15px; line-height:1.4; color:var(--wct-fg); }
+#wct-root .wct-ropts[hidden] { display:none; }
+#wct-root .ro-head { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-bottom:1px solid var(--wct-line); font-weight:700; color:var(--wct-head); font-size:1.1em; }
+#wct-root .ro-head button { background:none; border:0; color:var(--wct-fg); font-size:1.2em; cursor:pointer; padding:2px 6px; }
+#wct-root .ro-body { overflow-y:auto; padding:6px 14px 14px; }
+#wct-root .ro-body h4 { margin:1em 0 .5em; font-size:1.05em; color:var(--wct-head); border-top:1px solid var(--wct-line); padding-top:.9em; }
+#wct-root .ro-body h4:first-child { border-top:0; padding-top:.2em; }
+#wct-root .ro-lbl { font-size:.85em; color:var(--wct-muted); margin:.7em 0 .35em; }
+#wct-root .ro-hint { font-size:.8em; color:var(--wct-muted); margin:.4em 0 .6em; }
+#wct-root .seg { display:flex; gap:4px; }
+#wct-root .seg.wrap { flex-wrap:wrap; }
+#wct-root .seg.eq button { flex:1; }
+#wct-root .seg button { background:var(--wct-bg2); color:var(--wct-fg); border:1px solid var(--wct-line); padding:.45em .7em; font:inherit; font-size:.9em; cursor:pointer; border-radius:2px; }
+#wct-root .seg button:hover { border-color:var(--wct-link); }
+#wct-root .seg button.on { background:#a9c8f5; color:#1d1e24; border-color:#a9c8f5; }
+html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border-color:#796BAE; }
+#wct-root .ro-fine { margin-top:.6em; }
+#wct-root .ro-fine summary { cursor:pointer; font-size:.9em; color:var(--wct-head); }
+#wct-root .ro-fine[open] { border-left:2px solid var(--wct-line); padding-left:10px; }
+#wct-root .ro-switch { display:flex; align-items:center; gap:8px; font-size:.9em; cursor:pointer; margin:.4em 0; }
+#wct-root .ro-foot { border-top:1px solid var(--wct-line); padding:10px 14px; }
+#wct-root .ro-foot button { background:none; border:0; color:var(--wct-fg); text-decoration:underline; font:inherit; font-size:.9em; cursor:pointer; padding:0; }
+/* Aplicación de las opciones al texto de lectura */
+#wct-root[data-rfont=serif] :is(.wct-mt-view, .wct-source-view) { font-family:Georgia, 'Times New Roman', serif; }
+#wct-root[data-rfont=open-sans] :is(.wct-mt-view, .wct-source-view) { font-family:'Open Sans', Arial, sans-serif; }
+#wct-root[data-rfont=atkinson] :is(.wct-mt-view, .wct-source-view) { font-family:'Atkinson Hyperlegible', Verdana, sans-serif; }
+#wct-root[data-rfont=dyslexic] :is(.wct-mt-view, .wct-source-view) { font-family:'OpenDyslexic', 'Comic Sans MS', sans-serif; }
+#wct-root[data-rfont=montserrat] :is(.wct-mt-view, .wct-source-view) { font-family:Montserrat, Arial, sans-serif; }
+#wct-root[data-rfont=monospace] :is(.wct-mt-view, .wct-source-view) { font-family:ui-monospace, Consolas, 'Courier New', monospace; }
+#wct-root[data-rspacing=compact] .wct-p { margin-bottom:.05em; } #wct-root[data-rspacing=compact] .wct-blank { height:.4em; } #wct-root[data-rspacing=compact] .wct-source-view p { margin-bottom:.45em; }
+#wct-root[data-rspacing=roomy] .wct-p { margin-bottom:.7em; } #wct-root[data-rspacing=roomy] .wct-blank { height:1.4em; } #wct-root[data-rspacing=roomy] .wct-source-view p { margin-bottom:1.5em; }
+#wct-root[data-rtracking=wide] :is(.wct-mt-view, .wct-source-view) { letter-spacing:.04em; word-spacing:.1em; }
+#wct-root[data-ralign=left] :is(.wct-mt-view, .wct-source-view) :is(p, .wct-p) { text-align:left; }
+#wct-root[data-ralign=justify] :is(.wct-mt-view, .wct-source-view) :is(p, .wct-p) { text-align:justify; hyphens:auto; }
+#wct-root img.wct-blurimg:not(.rv) { filter:blur(22px); cursor:pointer; clip-path:inset(0); }
+#wct-root[data-rtitles] .wct-recent .wct-ep-title { background:var(--wct-block); color:transparent !important; user-select:none; border-radius:2px; }
+#wct-root[data-rtitles] .wct-recent a:hover .wct-ep-title { background:transparent; color:inherit !important; }
 #wct-root .wct-status { position:fixed; top:62px; right:16px; z-index:30; background:var(--wct-bg2); border:1px solid var(--wct-line);
   color:var(--wct-fg); padding:.45em .9em; font-size:13px; border-radius:4px; box-shadow:0 2px 10px rgba(0,0,0,.3); max-width:340px; }
 #wct-root .wct-status.err { border-color:#d26; }
@@ -2568,7 +2617,7 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
       <section class="wct-widget"><form class="wct-side-search"><input type="search" placeholder="Ej.: 6-29, 50, #403, Rem…" aria-label="Buscar"><button type="submit">Buscar</button></form>
         <ul class="wct-side-results" hidden></ul></section>
       <section class="wct-widget"><h2 class="wct-widget-title">Últimas subidas</h2>
-        <div class="wct-side-switch"><span class="wct-mini-switch ${S.hideTitles ? 'on' : ''}" data-side="hide"><i></i> Ocultar títulos</span></div>
+        <div class="wct-side-switch"><span class="wct-mini-switch ${roGet().titles ? 'on' : ''}" data-side="hide"><i></i> Ocultar títulos</span></div>
         <ul class="wct-recent"><li class="muted">Cargando…</li></ul></section>`;
     root.appendChild(side);
     // a la derecha si cabe; si no, debajo del contenido
@@ -2615,15 +2664,67 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
     });
     side.addEventListener('click', (e) => {
       if (!e.target.closest('[data-side="hide"]')) return;
-      S.hideTitles = !S.hideTitles; save(); applyView();
-      $$('[data-x="hide"], [data-side="hide"]', root).forEach((x) => x.classList.toggle('on', S.hideTitles));
+      S.reader = Object.assign(roGet(), { titles: !roGet().titles }); save(); applyView();
+      $$('[data-side="hide"], [data-ro-titles]', root).forEach((x) => x.classList.toggle('on', roGet().titles));
     });
   }
 
+  // ---- Opciones de lectura (como las de Witch Cult Translations) ----
+  const RO = {
+    keys: ['size', 'font', 'leading', 'spacing', 'tracking', 'align', 'images', 'titles'],
+    typography: ['size', 'font', 'leading', 'spacing', 'tracking', 'align'],
+    values: {
+      size: ['small', 'default', 'large', 'xlarge', 'xxlarge'], font: ['default', 'serif', 'open-sans', 'atkinson', 'dyslexic', 'montserrat', 'monospace'],
+      leading: ['snug', 'default', 'relaxed', 'loose'], spacing: ['compact', 'default', 'roomy'], tracking: ['default', 'wide'],
+      align: ['default', 'left', 'justify'], images: ['show', 'first', 'all'],
+    },
+    presets: {
+      default: {}, comfortable: { size: 'large', leading: 'relaxed', spacing: 'roomy', align: 'left' },
+      'large-print': { size: 'xxlarge', font: 'atkinson', leading: 'relaxed', spacing: 'roomy', align: 'left' },
+      dyslexia: { size: 'large', font: 'dyslexic', leading: 'loose', spacing: 'roomy', tracking: 'wide', align: 'left' },
+      compact: { size: 'small', leading: 'snug', spacing: 'compact' },
+    },
+    sizeMul: { small: 0.88, default: 1, large: 1.12, xlarge: 1.26, xxlarge: 1.42 },
+    leading: { snug: 1.55, relaxed: 2.05, loose: 2.3 },
+    fontCss: {
+      'open-sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&display=swap',
+      atkinson: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap',
+      montserrat: 'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap',
+      dyslexic: 'https://fonts.cdnfonts.com/css/opendyslexic',
+    },
+  };
+  const roDefaults = () => ({ size: 'default', font: 'default', leading: 'default', spacing: 'default', tracking: 'default', align: 'default', images: 'show', titles: false });
+  function roGet() {
+    const out = roDefaults(), cur = S.reader || {};
+    for (const k of RO.keys) {
+      if (k === 'titles') out.titles = !!cur.titles;
+      else if (RO.values[k].includes(cur[k])) out[k] = cur[k];
+    }
+    return out;
+  }
+  const roPreset = (name) => Object.assign(Object.fromEntries(RO.typography.map((k) => [k, roDefaults()[k]])), RO.presets[name] || {});
+  const roMatch = (r) => Object.keys(RO.presets).find((n) => { const w = roPreset(n); return RO.typography.every((k) => r[k] === w[k]); }) || 'custom';
+  function roLoadFont(f) {
+    const href = RO.fontCss[f]; if (!href || document.querySelector(`link[data-wct-font="${f}"]`)) return;
+    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href; l.dataset.wctFont = f; document.head.appendChild(l);
+  }
+  // Imágenes del texto: borrosas (todas o sólo la primera) hasta que se tocan
+  function roMarkImages() {
+    const mode = roGet().images;
+    const imgs = $$('.wct-mt-view img, .wct-source-view img', root);
+    imgs.forEach((im, i) => im.classList.toggle('wct-blurimg', mode === 'all' || (mode === 'first' && i === 0)));
+  }
+  const isLightTheme = () => S.theme === 'light' || (S.theme === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+  if (window.matchMedia) try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (S.theme === 'system') applyView(); }); } catch { /* navegador antiguo */ }
+
   function applyView() {
-    document.documentElement.classList.toggle('wct-light', S.theme === 'light');
-    root.style.setProperty('--wct-fs', S.fontSize + 'px');
-    root.style.setProperty('--wct-lh', S.lineHeight);
+    const r = roGet();
+    document.documentElement.classList.toggle('wct-light', isLightTheme());
+    root.style.setProperty('--wct-fs', Math.round(S.fontSize * RO.sizeMul[r.size] * 10) / 10 + 'px');
+    root.style.setProperty('--wct-lh', RO.leading[r.leading] || S.lineHeight);
+    root.dataset.rfont = r.font; root.dataset.rspacing = r.spacing; root.dataset.rtracking = r.tracking; root.dataset.ralign = r.align;
+    root.dataset.rimages = r.images; root.toggleAttribute('data-rtitles', r.titles);
+    roLoadFont(r.font); roMarkImages();
     root.style.setProperty('--wct-w', S.width + 'px');
     root.classList.remove('mode-tr', 'mode-bi', 'mode-orig');
     root.classList.add('mode-' + S.mode);
@@ -2637,6 +2738,71 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
     statusEl.classList.toggle('err', !!isErr);
   }
 
+  let openRopts = () => {}, closeRopts = () => {};
+  function buildRopts(panel) {
+    const L10 = {
+      presets: [['default', 'Predeterminado'], ['comfortable', 'Cómodo'], ['large-print', 'Letra grande'], ['dyslexia', 'Para dislexia'], ['compact', 'Compacto']],
+      size: [['small', 'S'], ['default', 'M'], ['large', 'L'], ['xlarge', 'XL'], ['xxlarge', 'XXL']],
+      font: [['default', 'Predeterminada', 'Lora, Georgia, serif'], ['serif', 'Serif', "Georgia, 'Times New Roman', serif"], ['open-sans', 'Open Sans', "'Open Sans', Arial, sans-serif"],
+        ['atkinson', 'Atkinson Hyperlegible', "'Atkinson Hyperlegible', Verdana, sans-serif"], ['dyslexic', 'OpenDyslexic', "'OpenDyslexic', 'Comic Sans MS', sans-serif"],
+        ['montserrat', 'Montserrat', 'Montserrat, Arial, sans-serif'], ['monospace', 'Monospace', 'ui-monospace, Consolas, monospace']],
+      leading: [['snug', 'Ajustado'], ['default', 'Normal'], ['relaxed', 'Amplio'], ['loose', 'Muy amplio']],
+      spacing: [['compact', 'Compacto'], ['default', 'Normal'], ['roomy', 'Amplio']],
+      tracking: [['default', 'Normal'], ['wide', 'Ancho']],
+      align: [['default', 'Del tema'], ['left', 'Izquierda'], ['justify', 'Justificado']],
+      images: [['show', 'Mostrar todas'], ['first', 'Ocultar la primera'], ['all', 'Ocultar todas']],
+      theme: [['system', 'Sistema'], ['light', 'Claro'], ['dark', 'Oscuro']],
+    };
+    const seg = (key, list, cls = '') => `<div class="seg ${cls}">${list.map(([v, l, ff]) => `<button data-ro="${key}" data-v="${v}"${ff ? ` style="font-family:${ff}"` : ''}>${esc(l)}</button>`).join('')}</div>`;
+    panel.innerHTML = `
+      <div class="ro-head"><span>Opciones de lectura</span><button data-ro-close title="Cerrar">✕</button></div>
+      <div class="ro-body">
+        <h4>Texto</h4>
+        <div class="ro-lbl">Estilo de lectura</div><div class="seg wrap">${L10.presets.map(([v, l]) => `<button data-preset="${v}">${esc(l)}</button>`).join('')}</div>
+        <div class="ro-lbl">Tamaño de texto</div>${seg('size', L10.size, 'eq')}
+        <div class="ro-lbl">Fuente</div>${seg('font', L10.font, 'wrap')}
+        <details class="ro-fine"><summary>Ajuste fino</summary>
+          <div class="ro-lbl">Interlineado</div>${seg('leading', L10.leading, 'eq')}
+          <div class="ro-lbl">Espaciado entre párrafos</div>${seg('spacing', L10.spacing, 'eq')}
+          <div class="ro-lbl">Espaciado entre letras</div>${seg('tracking', L10.tracking, 'eq')}
+          <div class="ro-lbl">Alineación</div>${seg('align', L10.align, 'eq')}
+        </details>
+        <h4>Evitar spoilers</h4>
+        <div class="ro-lbl">Imágenes</div>${seg('images', L10.images, 'eq')}
+        <div class="ro-hint">Las imágenes ocultas se ven borrosas. Toca una para verla hasta que salgas de la página.</div>
+        <label class="ro-switch"><span class="wct-mini-switch" data-ro-titles><i></i></span> Ocultar títulos en Últimas subidas</label>
+        <h4>Tema</h4>${seg('theme', L10.theme, 'eq')}
+      </div>
+      <div class="ro-foot"><button data-ro-reset>Restablecer todo</button></div>`;
+    const sync = () => {
+      const r = roGet(), pre = roMatch(r);
+      $$('[data-ro]', panel).forEach((b) => b.classList.toggle('on', b.dataset.ro === 'theme' ? S.theme === b.dataset.v : r[b.dataset.ro] === b.dataset.v));
+      $$('[data-preset]', panel).forEach((b) => b.classList.toggle('on', b.dataset.preset === pre));
+      $('[data-ro-titles]', panel).classList.toggle('on', r.titles);
+      $$('[data-side="hide"]', root).forEach((x) => x.classList.toggle('on', r.titles));
+    };
+    const setR = (patch) => { S.reader = Object.assign(roGet(), patch); save(); applyView(); sync(); };
+    panel.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ro], [data-preset], [data-ro-titles], [data-ro-reset], [data-ro-close]'); if (!b) return;
+      if (b.hasAttribute('data-ro-close')) return closeRopts();
+      if (b.dataset.preset) return setR(roPreset(b.dataset.preset));
+      if (b.hasAttribute('data-ro-titles')) return setR({ titles: !roGet().titles });
+      if (b.hasAttribute('data-ro-reset')) return setR(roDefaults());
+      if (b.dataset.ro === 'theme') { S.theme = b.dataset.v; save(); applyView(); sync(); return; }
+      setR({ [b.dataset.ro]: b.dataset.v });
+    });
+    const fab = () => $('.wct-fab.l', root);
+    openRopts = () => { sync(); panel.hidden = false; fab() && fab().classList.add('on'); };
+    closeRopts = () => { panel.hidden = true; fab() && fab().classList.remove('on'); };
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) closeRopts(); });
+    document.addEventListener('click', (e) => { if (!panel.hidden && !panel.contains(e.target) && !e.target.closest('.wct-fab.l')) closeRopts(); }, true);
+    // tocar una imagen borrosa la muestra hasta salir de la página
+    root.addEventListener('click', (e) => { const im = e.target.closest('img.wct-blurimg:not(.rv)'); if (im) { e.preventDefault(); e.stopPropagation(); im.classList.add('rv'); } }, true);
+    // imágenes que llegan después (fuente cargada, EPUB…)
+    new MutationObserver((ms) => { if (roGet().images !== 'show' && ms.some((m) => [...m.addedNodes].some((n) => n.nodeType === 1 && (n.tagName === 'IMG' || n.querySelector?.('img'))))) roMarkImages(); })
+      .observe(root, { childList: true, subtree: true });
+  }
+
   function shell(innerHTML, brandText) {
     root.innerHTML = `
       <div class="wct-top"><div class="wct-top-in">
@@ -2644,7 +2810,8 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
         <button class="wct-burger" data-act="settings" title="Ajustes">☰</button>
       </div></div>
       ${innerHTML}
-      <button class="wct-fab l" data-act="settings" title="Ajustes de lectura">
+      <div class="wct-ropts" hidden role="dialog" aria-label="Opciones de lectura"></div>
+      <button class="wct-fab l" data-act="ropts" title="Opciones de lectura">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
       <button class="wct-fab r" data-act="top" title="Volver arriba">
@@ -2654,12 +2821,14 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
       <div class="wct-modal"></div>`;
     statusEl = $('.wct-status', root);
     buildSettings($('.wct-modal', root));
+    buildRopts($('.wct-ropts', root));
     root.addEventListener('click', (e) => {
       const b = e.target.closest('[data-act]'); if (!b) return;
       const act = b.dataset.act;
       if (act === 'settings') $('.wct-modal', root).classList.add('open');
       if (act === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
-      if (act === 'theme') { S.theme = S.theme === 'dark' ? 'light' : 'dark'; save(); applyView(); }
+      if (act === 'theme') { S.theme = isLightTheme() ? 'dark' : 'light'; save(); applyView(); }
+      if (act === 'ropts') { const p = $('.wct-ropts', root); p.hidden ? openRopts() : closeRopts(); }
     });
   }
 
@@ -2741,10 +2910,9 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
           </select>
         </label>
         <label>Tema
-          <select name="theme"><option value="dark">Oscuro (WCT)</option><option value="light">Claro (WCT)</option></select>
+          <select name="theme"><option value="system">Sistema</option><option value="dark">Oscuro (WCT)</option><option value="light">Claro (WCT)</option></select>
         </label>
-        <label>Tamaño de letra <input name="fontSize" type="range" min="14" max="28" step="1" value="${S.fontSize}"></label>
-        <label>Interlineado <input name="lineHeight" type="range" min="1.3" max="2.4" step="0.05" value="${S.lineHeight}"></label>
+        <div class="hint">Tamaño de letra, fuente, interlineado y más: en «Opciones de lectura» (engranaje de abajo a la izquierda).</div>
         <label>Ancho del texto <input name="width" type="range" min="520" max="1200" step="20" value="${S.width}"></label>
 
         <h3>Fuentes propias</h3>
@@ -3776,7 +3944,7 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
       const more = e.target.closest('.wct-more');
       if (more) { const s = $('.wct-summary', root); s.classList.toggle('collapsed'); more.textContent = s.classList.contains('collapsed') ? 'Leer más ▾' : 'Leer menos ▴'; }
       const x = e.target.closest('[data-x]'); if (!x) return;
-      if (x.dataset.x === 'hide') { S.hideTitles = !S.hideTitles; save(); $$('[data-x="hide"], [data-side="hide"]', root).forEach((y) => y.classList.toggle('on', S.hideTitles)); applyView(); }
+      if (x.dataset.x === 'hide') { S.hideTitles = !S.hideTitles; save(); x.classList.toggle('on', S.hideTitles); applyView(); }
       if (x.dataset.x === 'tr') translateIndex(false);
       if (x.dataset.x === 'all') {
         x.disabled = true;
