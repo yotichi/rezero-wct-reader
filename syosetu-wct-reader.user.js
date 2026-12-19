@@ -2,7 +2,7 @@
 // @name         Syosetu → Witch Cult Reader (translation + WCT style)
 // @name:es      Syosetu → Witch Cult Reader (traducción + estilo WCT)
 // @namespace    https://github.com/yotichi/rezero-wct-reader
-// @version      1.17.0
+// @version      1.17.1
 // @description  Restyles ncode.syosetu.com like the old Witch Cult Translations site and translates the index and chapters into any language (free Google, DeepL, or AI with your own key). Can use your own translations (folders, EPUB, PDF, Markdown, GitHub, web).
 // @description:es Rediseña ncode.syosetu.com al estilo del antiguo Witch Cult Translations y traduce índice y capítulos a cualquier idioma (Google gratis, DeepL o IA con tu clave). Puede usar tus propias traducciones (carpetas, EPUB, PDF, Markdown, GitHub, web).
 // @author       yotichi

@@ -1,7 +1,7 @@
 # Code documentation — Syosetu → Witch Cult Reader
 
 This guide explains **what each part** of
-[`syosetu-wct-reader.user.js`](syosetu-wct-reader.user.js) (version 1.17.0)
+[`syosetu-wct-reader.user.js`](syosetu-wct-reader.user.js) (version 1.17.1)
 does. The script itself now has a header comment at the start of each
 section; this document is the long version: responsibilities, key functions,
 stored data and complete walkthroughs.
