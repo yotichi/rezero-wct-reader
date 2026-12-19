@@ -40,8 +40,76 @@
 (function () {
   'use strict';
 
+  /* =====================================================================
+   *  Syosetu → Witch Cult Reader — MAPA DEL SCRIPT
+   * =====================================================================
+   *  Userscript de una sola pieza (IIFE, sin módulos ni build). Todo corre
+   *  en el navegador; lo que se guarda vive en GM_setValue (Tampermonkey)
+   *  y en IndexedDB. La explicación larga está en DOCUMENTACION.md.
+   *
+   *  Recorrido de una página:
+   *    1. Se lee el estado guardado (S) y se registran los menús de TM.
+   *    2. Se declaran todas las funciones y constantes; nada toca el DOM.
+   *    3. «ESQUELETO COMÚN» valida la URL, crea #wct-root y decide si es
+   *       índice o capítulo.
+   *    4. «ARRANQUE», al final, llama a renderIndex() o renderChapter().
+   *    5. Si algo falla, el catch del arranque retira .wct-on y el root
+   *       para devolver la página original de syosetu.
+   *
+   *  Mapa de secciones (buscar el título en mayúsculas):
+   *    CONFIGURACIÓN ......... S (ajustes en GM), valores por defecto,
+   *                            idiomas, arcos, títulos japoneses.
+   *    INTERFACE LANGUAGE .... i18n de la interfaz (es → en).
+   *    UTILIDADES ............ $, esc, http (GM_xhr), pool, limpiar caché.
+   *    GLOSARIO .............. reemplazos de nombres antes de traducir.
+   *    MOTORES DE TRADUCCIÓN . Google, DeepL, IA (OpenAI, Claude,
+   *                            DeepSeek) y troceado de textos.
+   *    FUENTES PROPIAS ....... fuentes locales/web, IndexedDB, lectores
+   *                            (MD/TXT/HTML/PDF/EPUB), emparejamiento
+   *                            con episodios y búsqueda de candidatos.
+   *    CONTROLADOR DE
+   *    TRADUCCIÓN POR PARTES . makeTranslator: cola, caché y scroll.
+   *    ESTILOS ............... todo el CSS dentro de GM_addStyle.
+   *    ESQUELETO COMÚN ....... detección de página, raíz, anuncios, barra
+   *                            lateral, opciones de lectura y shell().
+   *    PANEL DE AJUSTES ...... formulario de ajustes y CRUD de fuentes.
+   *    PÁGINA DE CAPÍTULO .... extraer, pintar, traducir, fuentes, raw.
+   *    PÁGINA DE ÍNDICE ...... lista, arcos, anime, traducción, paginado.
+   *    ARRANQUE .............. try { renderChapter() | renderIndex() }.
+   *
+   *  Convenciones que conviene recordar al editar:
+   *    · Los textos de la interfaz se escriben en español y se usan como
+   *      clave de tr(); si añades uno, añádelo también a UI_EN / UI_EN_RE.
+   *    · El contenido de lectura (títulos, párrafos, nombres de arco) no
+   *      pasa por tr(): sigue S.lang.
+   *    · S.mode = QUÉ mostrar: 'tr' | 'bi' | 'orig'.
+   *      S.trMode = CUÁNDO traducir: 'manual' | 'scroll' | 'auto'.
+   *    · Las funciones usan `ncode`, `root` y `S` definidos más abajo;
+   *      los helpers que dependen de ellos sólo se invocan tras crearlos.
+   *    · El HTML dinámico se construye con plantillas; todo dato externo
+   *      pasa por esc(). No metas comentarios dentro de los template
+   *      literals de CSS/HTML: se pintarían como texto.
+   * ===================================================================== */
+
   /* =========================================================
    *  CONFIGURACIÓN
+   * ---------------------------------------------------------
+   *  Datos y estado; aquí todavía no se pinta nada:
+   *    DEFAULT_GLOSSARY ... glosario de nombres editable en Ajustes.
+   *    DEFAULTS ........... valores iniciales de S.
+   *    LANGS .............. idiomas ofrecidos en los selectores.
+   *    ARCS_BY_NOVEL ...... nombres conocidos de arcos (inglés/español).
+   *    LABELS ............. etiquetas de títulos por idioma de lectura.
+   *    ANIME_BY_NOVEL ..... «¿Viste el anime?»: arco/capítulo tras cada
+   *                         temporada de la novela n2267be.
+   *    S .................. estado vivo = DEFAULTS + GM 'settings'.
+   *    save() ............. persiste S en GM ('settings').
+   *
+   *  `ncode` se define en ESQUELETO COMÚN. Los helpers de arcos
+   *  (arcLocal, arcNameHTML, arcInline, ensureArcTranslations…) y los de
+   *  títulos (parseTitle, prefixLabel…) se ejecutan después de eso.
+   *
+   *  Ver DOCUMENTACION.md § «Configuración y estado».
    * ========================================================= */
 
   // Glosario: "japonés = como quieres que aparezca". Se aplica antes de traducir
@@ -129,6 +197,18 @@
     ['vi', 'Tiếng Việt'], ['pl', 'Polski'], ['tr', 'Türkçe'], ['ar', 'العربية'],
   ];
 
+  // ---------------------------------------------------------------------
+  // NOMBRES DE ARCO
+  //  Tabla conocida (sólo n2267be), cachés y helpers de presentación:
+  //    arcJaMap/arcEnMap/arcLocKey → GM: 'arcja:ncode', 'arcen:ncode',
+  //                                  'arcs:ncode:idioma:proveedor'.
+  //    arcEn/arcLocal .............. nombre en inglés / en el idioma leído.
+  //    arcNameHTML ................. encabezado del índice (inglés + trad.).
+  //    arcInline ................... texto corto de la migaja del capítulo.
+  //    ensureArcTranslations ....... rellena los que falten traduciéndolos
+  //                                  (japonés → inglés → idioma elegido).
+  //  Un arco desconocido se nombra solo con su título japonés traducido.
+  // ---------------------------------------------------------------------
   // Nombres conocidos de los arcos (第N章) por novela. Los arcos que no estén aquí
   // (o de otras novelas) se nombran solos: japonés → inglés → idioma elegido.
   const ARCS_BY_NOVEL = { n2267be: {
@@ -152,6 +232,8 @@
     de: { frag: 'Fragment', finale: 'Vorhang', extra: 'Extra', special: 'Spezial', part1: 'Teil 1', part2: 'Teil 2', arc: 'Arc', ch: 'Kapitel', inter: 'Zwischenspiel', prologue: 'Prolog', side: 'Nebengeschichte', ep: 'Episode' },
   };
 
+  // Estado vivo: defaults + ajustes guardados por el usuario en GM.
+  // La migración de abajo convierte fuentes antiguas con URL a tipo 'catalog'.
   const S = Object.assign({}, DEFAULTS, GM_getValue('settings', {}));
   // Tipos de versiones anteriores que ya no existen pero tienen URL → catálogo web
   if (Array.isArray(S.sources)) S.sources = S.sources.map((x) => (!['folder', 'local', 'catalog', 'webindex', 'http', 'github', 'template', 'covers'].includes(x.type) && x.cfg && x.cfg.url ? { ...x, type: 'catalog' } : x));
@@ -221,7 +303,14 @@
   }
 
 
-  // --- Interpretar los títulos japoneses de syosetu ---
+  // ---------------------------------------------------------------------
+  // TÍTULOS JAPONESES DE SYOSETU
+  //  parseTitle() reconoce «第N章 M『…』», «幕間», «終幕», «番外編»,
+  //  «蛇足», «断章», «プロローグ», «リゼロEX» y «特別編», y devuelve una
+  //  estructura {kind, arc, num, inner}. kanjiNum() pasa números kanji a
+  //  entero; prefixLabel() construye la etiqueta visible traducida
+  //  («Arco 4, Capítulo 5»). Es la base para emparejar fuentes propias.
+  // ---------------------------------------------------------------------
   const KNUM = { '〇': 0, '零': 0, '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
   function kanjiNum(s) {
     if (/^\d+$/.test(s)) return +s;
@@ -280,6 +369,20 @@
    *  provides English. The reading content (chapters, arc names, labels such as
    *  "Arc 4, Chapter 5") is NOT touched here: it follows the reading language.
    *  To add a language: copy UI_EN, translate the values and register it in UI_DICTS.
+   * ---------------------------------------------------------
+   *  Cómo funciona:
+   *    uiCode() ........ 'es' | 'en': S.uiLang o el idioma del navegador.
+   *    tr(s) ........... traduce una cadena: primero búsqueda exacta en
+   *                      UI_EN y, si no, regex de UI_EN_RE (traduciendo
+   *                      también los grupos internos que sean a su vez
+   *                      cadenas de interfaz).
+   *    localize(node) .. traduce nodos de texto y atributos title/placeholder;
+   *                      se salta I18N_SKIP (contenido de lectura, campos…).
+   *    watchI18n(root) . localize inicial + MutationObserver para lo que se
+   *                      cree después (listas, barra de traducción, modales).
+   *  El español no usa diccionario: las claves ya están en español.
+   *  Para otro idioma: copia UI_EN, traduce los valores y registra el par
+   *  { map, re } en UI_DICTS.
    * ========================================================= */
   const UI_EN = {
     // general
@@ -486,6 +589,18 @@
 
   /* =========================================================
    *  UTILIDADES
+   * ---------------------------------------------------------
+   *  $ / $$ ............... querySelector / querySelectorAll a array.
+   *  esc(s) ............... escapa & < > " ' para insertar en HTML.
+   *  txt(el) .............. textContent con espacios normalizados.
+   *  hash(s) .............. djb2 → base36; identifica textos en cachés.
+   *  uiLang(code) ......... nombre del idioma en el idioma de la interfaz.
+   *  langName(code) ....... nombre del idioma en inglés (prompts de IA).
+   *  httpMsg(r) ........... error corto a partir de una respuesta HTTP.
+   *  http(opts) ........... promesa sobre GM_xmlhttpRequest (timeout 90 s;
+   *                         rechaza con Error + .status si no es 2xx).
+   *  pool(items,n,fn) ..... N workers concurrentes conservando el orden.
+   *  clearCache() ......... borra las claves GM ch:*, idx:* y src:* y avisa.
    * ========================================================= */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -537,6 +652,15 @@
 
   /* =========================================================
    *  GLOSARIO
+   * ---------------------------------------------------------
+   *  glossary() lee S.glossary («japonés = traducción», una por línea,
+   *  # = comentario), ordena las entradas de más larga a más corta y
+   *  compila cada una a regex. En katakana exige límites para no
+   *  sustituir ラム dentro de プログラム. El resultado se memoiza
+   *  mientras no cambie S.glossary.
+   *  applyGlossary(t) aplica los reemplazos. Google y DeepL traducen el
+   *  texto ya sustituido; las IA reciben además la lista en llmPrompt().
+   *  Se edita en Ajustes → «Glosario de nombres».
    * ========================================================= */
   const KATA = '\\u30A1-\\u30FA\\u30FC';
   let _gl = null, _glSrc = null;
@@ -560,6 +684,32 @@
 
   /* =========================================================
    *  MOTORES DE TRADUCCIÓN
+   * ---------------------------------------------------------
+   *  GQ / gQueue ......... cola global para el Google gratuito: una
+   *                        petición cada 500 ms y esperas crecientes
+   *                        [8,20,45,90] s ante HTTP 429/503. GQ.until
+   *                        frena a todos; GQ.subs notifica a las barras
+   *                        para mostrar «⏳ Google pidió una pausa…».
+   *  googleOne/googleBatch  translate.googleapis.com (POST y, si el
+   *                        texto es corto, reintento GET). Si Google
+   *                        fusiona líneas, las traduce una a una.
+   *  deeplBatch .......... api-free.deepl.com o api.deepl.com/v2/translate.
+   *  openaiBatch ......... S.llmUrl + /chat/completions (OpenAI, OpenRouter,
+   *                        LM Studio…), clave S.llmKey.
+   *  anthropicBatch ...... api.anthropic.com/v1/messages, clave S.anthKey.
+   *  deepseekBatch ....... api.deepseek.com; manda thinking desactivado y
+   *                        reintenta sin ese campo si la API da HTTP 400.
+   *  llmPrompt/parseArr .. prompt de traductor literario + lectura del
+   *                        array JSON de respuesta (mismo nº de elementos).
+   *  translateBatch ...... elige motor. Si una IA falla dos veces, cae a
+   *                        Google para ese bloque (salvo error de clave).
+   *  LIMITS .............. [caracteres, líneas] máximos por lote y motor.
+   *  translateLines ...... trocea las líneas, forma lotes, los traduce en
+   *                        paralelo (1 worker para Google, 2 para el resto),
+   *                        avisa con onChunk/onProgress, consulta isCancelled
+   *                        y devuelve { result, errors }.
+   *  DeepL/Google reciben el texto con applyGlossary(); las IA reciben el
+   *  prompt con el glosario y el array de líneas en JSON.
    * ========================================================= */
   // El Google gratuito corta (HTTP 429) si recibe muchas peticiones seguidas: van de una en una,
   // con una pausa mínima, y si corta se espera y se reintenta solo.
@@ -735,6 +885,40 @@ Reply ONLY with a JSON array of translated strings, with exactly the same number
 
   /* =========================================================
    *  FUENTES PROPIAS (archivos locales, servidor, GitHub, web)
+   * ---------------------------------------------------------
+   *  Una fuente es { id, type, name, lang, policy, enabled, cfg, scannedAt }
+   *  dentro de S.sources. activeSources() sólo devuelve las habilitadas y
+   *  únicamente si S.useSources está activo. Tipos y su escáner:
+   *    folder   → linkFolder/scanFolder  carpeta vinculada (File System API)
+   *    local    → importLocal/pickFolder copia de archivos en IndexedDB
+   *    catalog  → scanCatalog            catálogo JSON incrustado en la web
+   *    http     → scanHttp               listado de directorios por HTTP
+   *    github   → scanGithub             árbol de la API + raw.githubusercontent
+   *    webindex → scanWebIndex           página-índice de capítulos
+   *    template → templateUrl            URL por episodio, sin índice
+   *    covers   → scanCovers             sólo portadas de arcos
+   *
+   *  Subapartados, en orden:
+   *    1. [marcadores KEYS-START / KEYS-END] Emparejar archivos con
+   *       episodios: fileKey(), assignOrdinals(), keyString() y episodeKey().
+   *       Claves: «arco|ch|num», «arco|inter|ord», «arco|finale|ord»,
+   *       «arco|prologue»… y «img|arco» para portadas.
+   *    2. DB: IndexedDB 'wct-reader' v3 → docs (índice), content (copias de
+   *       archivos) y handles (carpetas vinculadas). Nunca guarda texto
+   *       de fuentes remotas: sólo metadatos.
+   *    3. buildDocs() + un escáner por tipo de fuente.
+   *    4. Lectores de formato: sanitize/mdToHtml/txtToHtml/htmlToContent,
+   *       PDF (pdf.js), EPUB (ZIP por partes) y compilaciones de varios
+   *       capítulos (chooseHead/pdfExtractPart/epubExtract/htmlExtractPart).
+   *    5. loadRaw/loadBlob/readDoc(): lectura perezosa de UN archivo, sólo
+   *       al abrir su capítulo; el resultado se sanea y vive en memoria.
+   *    6. getEpList/getFullIndex/arcGroups: índice completo de syosetu y
+   *       agrupación por arcos (incluye historias paralelas intermedias).
+   *    7. Portadas (arcImageURL/fillArcImages), findCandidates() y su
+   *       ranking, availableKeys/availableRanges, searchDocs/detectLang.
+   *
+   *  La UI para dar de alta o editar fuentes está en PANEL DE AJUSTES; la
+   *  que las usa al leer un capítulo está en PÁGINA DE CAPÍTULO.
    * ========================================================= */
   /*KEYS-START*/
   // ---- Emparejar archivos propios con episodios de syosetu ----
@@ -2079,6 +2263,26 @@ Reply ONLY with a JSON array of translated strings, with exactly the same number
   /* =========================================================
    *  CONTROLADOR DE TRADUCCIÓN POR PARTES
    *  Traduce sólo lo pedido (todo, lo visible o nada) y guarda lo hecho.
+   * ---------------------------------------------------------
+   *  makeTranslator(o) recibe:
+   *    items [texto], apply(i, tr), mark(i, on)?, cacheKey?, sl?, onState?
+   *  y devuelve la API pública:
+   *    request(idxs, extend) . encola; con extend adelanta párrafos
+   *                            siguientes (hasta ~1600 caracteres / 40
+   *                            extras) y agrupa con debounce 250/450 ms.
+   *    all() ................. traduce todo lo pendiente.
+   *    lazy(els, always) ..... IntersectionObserver con margen de 900 px:
+   *                            pide lo visible y se adelanta.
+   *    pause() ............... deja de pedir (lo ya traducido se conserva).
+   *    stop() ................ desconecta el observer del modo lectura.
+   *    kill() ................ cancela para siempre y libera su suscripción.
+   *    state() / left() ...... { total, left, running, lazy, error, wait }.
+   *
+   *  Caché: cacheKey (clave GM) guarda el array de resultados; al abrir se
+   *  pintan primero los valores cacheados. GQ.subs se usa para reflejar en
+   *  las barras las esperas globales de Google. Los flags `dead` y `paused`
+   *  se consultan en cada lote. Lo usan el capítulo (mtTC) y las fuentes
+   *  propias (srcTC).
    * ========================================================= */
   function makeTranslator(o) {
     // o: { items: [texto], apply(i, tr), mark(i, on)?, cacheKey?, sl, onState(state)? }
@@ -2147,6 +2351,21 @@ Reply ONLY with a JSON array of translated strings, with exactly the same number
 
   /* =========================================================
    *  ESTILOS (look Witch Cult Translations)
+   * ---------------------------------------------------------
+   *  Todo el CSS va en un único GM_addStyle.
+   *  Variables en html.wct-on: --wct-bg, --wct-bg2, --wct-fg, --wct-head,
+   *  --wct-muted, --wct-link, --wct-linkh, --wct-line, --wct-accent,
+   *  --wct-block; html.wct-light las cambia. #wct-root usa all:initial para
+   *  aislar la interfaz del CSS de syosetu.
+   *  Clases/atributos de estado: html.wct-on / wct-ads / wct-light;
+   *  #wct-root.mode-tr|mode-bi|mode-orig; .view-source / .view-raw;
+   *  .hide-titles; y data-rfont, data-rspacing, data-rtracking, data-ralign,
+   *  data-rimages, data-rtitles para las opciones de lectura.
+   *  El bloque está agrupado con comentarios: «Barra superior», «Hero»,
+   *  «Capítulo», «Fuentes propias», «Anuncios…», «Flotantes», «Panel de
+   *  ajustes»… Busca esas etiquetas para situarte.
+   *  Las primeras reglas ocultan la página original (salvo los anuncios,
+   *  que se superponen) y muestran sólo #wct-root.
    * ========================================================= */
   GM_addStyle(`
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&display=swap');
@@ -2478,6 +2697,32 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
 
   /* =========================================================
    *  ESQUELETO COMÚN
+   * ---------------------------------------------------------
+   *  Bootstrap de la página (se ejecuta al llegar aquí):
+   *    · Filtra la URL: sólo /ncode/ (índice) o /ncode/N (capítulo).
+   *    · Comprueba que el DOM contenga la novela (párrafos p[id^="L"] o
+   *      el índice .p-eplist/.index_box/…). Si no, sale sin tocar nada.
+   *    · Crea #wct-root, le pone translate="no", añade .wct-on a <html>,
+   *      .wct-ads si hay anuncios y observa el DOM para la i18n.
+   *  Deja definidos para el resto del script: ncode, root, mCh, mIdx,
+   *  isChapter, isIndex, statusEl y status().
+   *
+   *  Subsistemas que se definen aquí:
+   *    placeAds() .... superpone los anuncios originales sobre huecos del
+   *                    diseño sin moverlos del DOM (moverlos recargaría sus
+   *                    iframes). Retira los huecos vacíos tras 8 s y
+   *                    reajusta posiciones con ResizeObserver/intervalo.
+   *    buildSidebar() . buscador (nº de episodio, «arco-cap», título…) y
+   *                    «Últimas subidas» (6 más recientes); flota a la
+   *                    derecha si cabe o cae bajo el contenido.
+   *    RO, roGet, roPreset, applyView, buildRopts ... opciones de lectura:
+   *                    presets, tamaño, fuente, interlineado, espaciado,
+   *                    alineación, imágenes anti-spoiler, títulos y tema.
+   *                    Se aplican como variables CSS y atributos data-*.
+   *    shell(html, marca) ... cabecera común, FABs (opciones de lectura y
+   *                    volver arriba), estado, modal, y conecta [data-act].
+   *                    Llama a buildSettings() y buildRopts().
+   *  applyView() se invoca una vez al cargar la sección (aún sin shell).
    * ========================================================= */
   const BOOK_SVG = `<svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M5 3h24a3 3 0 0 1 3 3v22H8a3 3 0 0 0-3 3z" fill="#7b4a6e"/><path d="M8 3h21v22H8z" fill="#a46a8f"/><rect x="11" y="7" width="15" height="11" fill="#6f5a9c" opacity=".8"/><path d="M5 31a3 3 0 0 1 3-3h24v3H8" fill="#eee"/><text x="19" y="17" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="9" fill="#fff" stroke="#000" stroke-width=".6">WCT</text></svg>`;
 
@@ -2834,6 +3079,26 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
 
   /* =========================================================
    *  PANEL DE AJUSTES
+   * ---------------------------------------------------------
+   *  buildSettings(modal) construye el formulario y lo cablea entero:
+   *    · Secciones: Traducción, Lectura, Fuentes propias y Glosario.
+   *    · Al pulsar «Guardar y traducir» los campos [name] se vuelcan en S.
+   *      Modo/tema/ancho/ancho de texto se aplican en vivo; si cambian
+   *      idioma, proveedor, glosario o modelos se avisa a onRetranslate();
+   *      si cambia la vista se recarga; si cambiaron las fuentes, se
+   *      guarda y se recarga la página.
+   *    · renderSourceList() .. lista de fuentes: contador, prioridad ↑↓,
+   *                            activar/desactivar, reescanear ⟳, borrar 🗑,
+   *                            editar portadas ✎ y escanear de nuevo.
+   *    · fillSource() ........ ejecuta el escáner según el tipo y muestra
+   *                            el resultado (capítulos reconocidos, etc.).
+   *    · [data-s="src-add"] .. crea { id, type, name, lang, policy, cfg }
+   *                            con los campos [data-f] del tipo elegido,
+   *                            lo escanea y lo añade a S.sources.
+   *    · [data-s=apply|close|original|cache] ... botones inferiores.
+   *  addBackButton() permite volver al lector tras «Ver página original».
+   *  closeSettings() y onRetranslate() son callbacks que usan otros
+   *  módulos. Al final quedan los atajos de teclado (← → y Escape).
    * ========================================================= */
   let onRetranslate = () => {};
   let closeSettings = () => {};
@@ -3145,6 +3410,48 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
 
   /* =========================================================
    *  PÁGINA DE CAPÍTULO
+   * ---------------------------------------------------------
+   *  renderChapter() sustituye la página de syosetu por el lector:
+   *    extractChapter() .. lee título de novela/capítulo, número, bloques
+   *                        (prefacio, cuerpo, nota final) y enlaces
+   *                        anterior/siguiente. paraData() separa texto, HTML,
+   *                        imágenes y huecos; quita furigana del texto a
+   *                        traducir (<rt>/<rp>).
+   *    Se construye `lines` = [título novela, título capítulo, …párrafos]
+   *    y el HTML de .wct-mt-view. Cada párrafo traducible es
+   *    .wct-p[data-i] con .t (traducción) y .o (original); las imágenes y
+   *    notas van aparte. `nodes` mapea i → elemento.
+   *
+   *    TRES vistas excluyentes: 'mt' (traducción automática sobre el texto
+   *    de syosetu), 'source' (fuente propia) y 'raw' (japonés original).
+   *    setView(v) cambia clases y botones; applyTitle() el h1 y el título
+   *    de la pestaña.
+   *
+   *    Traducción automática (MT):
+   *      newMT() ...... makeTranslator sobre `lines`. Cache key
+   *                     ch:v2:ncode/episodio:proveedor:idioma:hash(glosario).
+   *      fill()/resetTr() pintan o limpian la traducción (también título).
+   *      applyMode() .. traduce ya (auto), al hacer scroll (lazy) o espera
+   *                     al botón (manual). Los modos auto/scroll sólo se
+   *                     «arman» al pulsar Traducir (ARM en sessionStorage)
+   *                     y siguen solos en los capítulos de esta pestaña
+   *                     hasta pulsar Detener.
+   *      drawBar(st) .. barra: motor, idioma, cuándo, progreso, avisos y
+   *                     botones Traducir / Detener / Quitar / Raw.
+   *      clearTranslation() borra caché y resultados; retranslate() rehace
+   *                     MT o recarga la fuente si cambió motor/glosario.
+   *
+   *    Fuentes propias:
+   *      findCandidates() (en FUENTES) propone candidatos; useCandidate()
+   *      los prueba en orden; showSource() lee con readDoc(), pinta
+   *      .wct-source-view, detecta el idioma real y, si hace falta, llama a
+   *      setupSourceTranslator() para traducir los nodos de la fuente
+   *      (caché src:v2:…). `.wct-src-banner` cambia entre candidatos y Raw.
+   *      openFinder() .. buscador manual por nombre/ruta; también abre un
+   *                     archivo suelto del equipo (sólo esta visita).
+   *      pickKey()/linkKey() recuerdan la elección para el episodio (GM).
+   *    Al final se conecta onRetranslate con los ajustes y se decide la
+   *    vista inicial según las fuentes activas y la preferencia guardada.
    * ========================================================= */
   function paraData(p) {
     const c = p.cloneNode(true);
@@ -3632,6 +3939,28 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
 
   /* =========================================================
    *  PÁGINA DE ÍNDICE
+   * ---------------------------------------------------------
+   *  renderIndex() reconstruye la portada de la novela:
+   *    extractIndex(doc) .. títulos de sección/arco (type 'ch') y episodios
+   *                         ('ep': { title, href, n, date, edited });
+   *                         respaldo genérico por enlaces si falla.
+   *    drawList() ......... pinta el índice: encabezados de sección, lista
+   *                         de episodios, marcas de leído y portadas.
+   *    trSrc/translateIndex traducen título, resumen, arcos y títulos de
+   *                         episodio con caché GM idx:… (por líneas).
+   *    rememberArcs() ..... guarda los nombres japoneses de arco vistos.
+   *    markAvailable() .... añade 📚 a los episodios presentes en fuentes
+   *                         activas (por clave o por rango de compilación)
+   *                         y avisa de fuentes sin índice.
+   *    Reindexado en segundo plano de fuentes web con más de 1 día.
+   *    Navegación por arcos: showArc(n) / showAll() con el hash #arc=N:
+   *    getFullIndex() trae todas las páginas y arcGroups() reparte los
+   *    episodios; la portada de cada arco se fija con un prompt (archivo,
+   *    URL, automática o ninguna).
+   *    drawAnime() ........ tarjetas «¿Viste el anime?» (ANIME_BY_NOVEL).
+   *    Botones: ocultar títulos, «Cargar los N índices» (descarga todas las
+   *    páginas), «Traducir»; resumen expandible; paginador original.
+   *    Al final arranca la traducción automática si S.autoTranslate.
    * ========================================================= */
   function extractIndex(doc) {
     const items = [];
@@ -3968,7 +4297,14 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
     if (S.autoTranslate) translateIndex(false);
   }
 
-  /* ========================================================= */
+  /* =========================================================
+   *  ARRANQUE
+   * ---------------------------------------------------------
+   *  Único punto de entrada: si la página es un capítulo se ejecuta
+   *  renderChapter(); si es el índice, renderIndex(). Cualquier error
+   *  síncrono de esos renderizadores se registra y se deshace el cambio
+   *  de clases, retirando #wct-root para dejar la página de syosetu.
+   * ========================================================= */
   try {
     if (isChapter) renderChapter(); else renderIndex();
   } catch (e) {

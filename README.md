@@ -61,6 +61,10 @@ When a source is on a website, Tampermonkey asks the first time whether the scri
 
 This is an unofficial fan project. It is not affiliated with syosetu, the author Tappei Nagatsuki, the publishers, or Witch Cult Translations. It does not host or distribute any translation.
 
+## Documentation
+
+How the code works, section by section: [DOCUMENTATION.md](DOCUMENTATION.md) (English) · [DOCUMENTACION.md](DOCUMENTACION.md) (Español). The script itself is commented (comments in Spanish).
+
 ## License
 
 [The Unlicense](LICENSE): public domain. Use it however you like, no credit needed.
@@ -85,3 +89,5 @@ Script de Tampermonkey que convierte la página de la novela web de Re:Zero en *
 Las capturas están más arriba, en **Screenshots**. La primera vez que una fuente esté en un sitio web, Tampermonkey te preguntará si el script puede conectarse a ese sitio: elige **«Siempre permitir dominio»**.
 
 Tus claves y traducciones se quedan en tu navegador. El script no incluye ni recomienda fuentes de traducción: tú agregas las tuyas. Es un proyecto no oficial, sin relación con syosetu, el autor, las editoriales ni Witch Cult Translations.
+
+**Documentación del código:** [DOCUMENTACION.md](DOCUMENTACION.md) (español) · [DOCUMENTATION.md](DOCUMENTATION.md) (inglés).
