@@ -2,7 +2,7 @@
 // @name         Syosetu → Witch Cult Reader (translation + WCT style)
 // @name:es      Syosetu → Witch Cult Reader (traducción + estilo WCT)
 // @namespace    https://github.com/yotichi/rezero-wct-reader
-// @version      1.16.1
+// @version      1.16.2
 // @description  Restyles ncode.syosetu.com like the old Witch Cult Translations site and translates the index and chapters into any language (free Google, DeepL, or AI with your own key). Can use your own translations (folders, EPUB, PDF, Markdown, GitHub, web).
 // @description:es Rediseña ncode.syosetu.com al estilo del antiguo Witch Cult Translations y traduce índice y capítulos a cualquier idioma (Google gratis, DeepL o IA con tu clave). Puede usar tus propias traducciones (carpetas, EPUB, PDF, Markdown, GitHub, web).
 // @author       yotichi
@@ -2447,6 +2447,9 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
   // los anuncios nunca deben quedar dentro de algo con display:none: un iframe que se dibuja oculto queda en blanco
   if (S.showAds && document.querySelector('.c-ad')) document.documentElement.classList.add('wct-ads');
   document.documentElement.classList.add('wct-on');
+  // El traductor del navegador (Edge/Chrome) no debe tocar la interfaz: el script ya la traduce, y el de Edge
+  // deja los textos de ejemplo de los campos como «null».
+  root.setAttribute('translate', 'no'); root.classList.add('notranslate');
   document.body.appendChild(root);
   watchI18n(root);
 
@@ -2782,7 +2785,7 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
             <label>Selector del título <input data-f="titleSelector" placeholder="h1.entry-title (opcional)"></label>
             <div class="hint">Variables: {arc} {ch} {CH} {ep} (n.º de episodio en syosetu) {ncode} {kind}. Sólo capítulos numerados, salvo que uses {ep}.</div></div>
           <div data-t="covers"><label>Lista <textarea data-f="list" rows="5" placeholder="1 = https://…/arc1.jpg&#10;6 = https://…/arc6.png"></textarea></label>
-            <label>o un archivo de lista en la web <input data-f="url" placeholder="https://…/portadas.txt (opcional)"></label>
+            <label>o un archivo de lista en la web <input data-f="url" placeholder="https://…/covers.txt"></label>
             <div class="hint">Una línea por arco: <code>número = dirección de la imagen</code> (también vale <code>Arco 6: …</code>). El archivo en la web puede ser un .txt así o un JSON <code>{"6": "https://…"}</code>; sus rutas relativas se toman desde el propio archivo. Esta fuente no trae capítulos: sólo pone la imagen de cada arco. Puedes editarla después con ✎.</div></div>
           <div class="row"><button class="wct-btn primary" data-s="src-add">Añadir fuente</button></div>
         </details>
@@ -3056,8 +3059,8 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
         <div class="wct-src-banner" hidden></div>
         <div class="wct-trbar"></div>
         ${navHTML}
-        <div class="wct-source-view"></div>
-        <div class="wct-mt-view">${blockHTML}</div>
+        <div class="wct-source-view" translate="yes"></div>
+        <div class="wct-mt-view" translate="yes">${blockHTML}</div>
         <div class="wct-src-support"></div>
         ${AD_SLOT('mid')}
         <div class="wct-sep">△▼△▼△▼△</div>
