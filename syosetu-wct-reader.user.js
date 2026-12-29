@@ -2,7 +2,7 @@
 // @name         Syosetu → Witch Cult Reader (translation + WCT style)
 // @name:es      Syosetu → Witch Cult Reader (traducción + estilo WCT)
 // @namespace    https://github.com/yotichi/rezero-wct-reader
-// @version      1.18.0
+// @version      1.18.1
 // @description  Restyles ncode.syosetu.com like the old Witch Cult Translations site and translates the index and chapters into any language (free Google, DeepL, or AI with your own key). Can use your own translations (folders, EPUB, PDF, Markdown, GitHub, web).
 // @description:es Rediseña ncode.syosetu.com al estilo del antiguo Witch Cult Translations y traduce índice y capítulos a cualquier idioma (Google gratis, DeepL o IA con tu clave). Puede usar tus propias traducciones (carpetas, EPUB, PDF, Markdown, GitHub, web).
 // @author       yotichi
@@ -2631,7 +2631,7 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
 #wct-root .wct-src-banner button { background:none; border:1px solid var(--wct-line); color:var(--wct-link); padding:.25em .7em; cursor:pointer; font:inherit; border-radius:2px; }
 #wct-root .wct-src-banner button.on { background:var(--wct-link); color:var(--wct-bg); border-color:var(--wct-link); }
 #wct-root .wct-src-badge { font-size:.72em; margin-left:.35em; cursor:help; }
-#wct-root .wct-src-item { display:flex; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--wct-line); padding:.4em .6em; margin:.35em 0; font-size:13.5px; }
+#wct-root .wct-src-item { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; border:1px solid var(--wct-line); padding:.4em .6em; margin:.35em 0; font-size:13.5px; }
 #wct-root .wct-src-item.off { opacity:.5; }
 #wct-root .wct-src-item small { display:block; color:var(--wct-muted); }
 #wct-root .wct-src-item .acts { display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
@@ -2648,13 +2648,16 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
 #wct-root .wct-src-preview { font-size:13px; margin:.5em 0; max-height:22em; overflow:auto; }
 #wct-root .wct-src-preview:empty { display:none; }
 #wct-root .wct-src-preview .sum { margin:.3em 0; }
-#wct-root .wct-src-preview table { border-collapse:collapse; width:100%; }
+#wct-root .wct-src-preview table { border-collapse:collapse; width:100%; color:inherit; font-size:inherit; }
 #wct-root .wct-src-preview th, #wct-root .wct-src-preview td { border-bottom:1px solid var(--wct-line); padding:.25em .4em; text-align:left; vertical-align:top; }
 #wct-root .wct-src-preview ul { margin:0; padding-left:1.1em; }
 #wct-root .wct-src-preview small { opacity:.65; }
 #wct-root .wct-src-preview .err, #wct-root .wct-src-edit .err { color:#e57373; }
-#wct-root .wct-src-edit label { display:flex; justify-content:space-between; gap:.6em; margin:.3em 0; }
-#wct-root .wct-src-edit input { flex:1; max-width:60%; }
+#wct-root .wct-src-edit, #wct-root .wct-cover-edit { flex:0 0 100%; width:100%; box-sizing:border-box; border-top:1px dashed var(--wct-line); padding-top:.5em; margin-top:.2em; }
+#wct-root .wct-src-edit label { display:grid; grid-template-columns:150px 1fr; align-items:center; gap:10px; margin:.35em 0; }
+#wct-root .wct-src-edit input { width:100%; box-sizing:border-box; }
+#wct-root .wct-src-edit .row { display:flex; justify-content:flex-end; gap:6px; flex-wrap:wrap; }
+@media (max-width:600px){ #wct-root .wct-src-edit label { grid-template-columns:1fr; gap:2px; } }
 #wct-root .wct-src-pick { max-width:100%; flex:1 1 220px; background:var(--wct-bg); color:var(--wct-fg); border:1px solid var(--wct-line); padding:.2em .4em; font:inherit; }
 #wct-root .wct-src-note { flex-basis:100%; color:var(--wct-muted); }
 #wct-root .wct-src-note button, #wct-root .wct-src-note select { margin-left:.4em; }
