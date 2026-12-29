@@ -2,7 +2,7 @@
 // @name         Syosetu → Witch Cult Reader (translation + WCT style)
 // @name:es      Syosetu → Witch Cult Reader (traducción + estilo WCT)
 // @namespace    https://github.com/yotichi/rezero-wct-reader
-// @version      1.17.1
+// @version      1.18.0
 // @description  Restyles ncode.syosetu.com like the old Witch Cult Translations site and translates the index and chapters into any language (free Google, DeepL, or AI with your own key). Can use your own translations (folders, EPUB, PDF, Markdown, GitHub, web).
 // @description:es Rediseña ncode.syosetu.com al estilo del antiguo Witch Cult Translations y traduce índice y capítulos a cualquier idioma (Google gratis, DeepL o IA con tu clave). Puede usar tus propias traducciones (carpetas, EPUB, PDF, Markdown, GitHub, web).
 // @author       yotichi
@@ -495,6 +495,22 @@
     'Mostrando el texto original en japonés (raw).': 'Showing the original Japanese text (raw).', 'Volver a la traducción': 'Back to the translation',
     'Texto original (raw):': 'Original text (raw):', 'japonés': 'Japanese',
     'Sitio web con índice de capítulos': 'Website with a chapter index', 'Página de la serie': 'Series page', 'Opciones avanzadas': 'Advanced options',
+    'Excluir enlaces que contengan': 'Exclude links containing', 'Selector de la lista': 'List selector', 'main ul (opcional)': 'main ul (optional)',
+    'Déjalas vacías para la detección automática. «Contener» y «Excluir» aceptan varios textos separados por comas. «Selector de la lista» (CSS) limita la búsqueda a una zona de la página. Usa 🔍 Probar para ver el resultado antes de añadir.': 'Leave them empty for automatic detection. “Contain” and “Exclude” accept several texts separated by commas. “List selector” (CSS) limits the search to one area of the page. Use 🔍 Test to see the result before adding.',
+    '📋 Importar una configuración': '📋 Import a configuration', 'Pega una configuración copiada con ⇪ (tuya o de otra persona). Sólo rellena el formulario: revisa los datos y luego pulsa Probar o Añadir fuente.': 'Paste a configuration copied with ⇪ (yours or someone else’s). It only fills in the form: check the data, then press Test or Add source.',
+    'Rellenar el formulario': 'Fill in the form', '🔍 Probar': '🔍 Test', 'Probando…': 'Testing…', 'Guardar y volver a escanear': 'Save and rescan',
+    'Editar las opciones de este sitio': 'Edit this site’s options', 'Copiar la configuración para compartirla': 'Copy the configuration to share it',
+    'capítulos reconocidos': 'chapters recognized', 'sin reconocer': 'not recognized', 'portadas': 'covers', 'enlaces o archivos revisados': 'links or files checked',
+    'Arco': 'Arc', 'Capítulos': 'Chapters', 'Ejemplos': 'Examples', 'Sin arco': 'No arc', 'Sin reconocer': 'Not recognized', 'Cap.': 'Ch.', 'Compilación': 'Compilation',
+    'Interludio': 'Interlude', 'Final': 'Finale', 'Prólogo': 'Prologue', 'Extra': 'Extra', 'Historia paralela': 'Side story', 'Fragmento': 'Fragment',
+    'No se reconoció ningún capítulo. Prueba con las opciones avanzadas.': 'No chapter was recognized. Try the advanced options.',
+    'Este tipo de fuente no tiene vista previa.': 'This source type has no preview.', 'Configuración copiada (sin el token).': 'Configuration copied (without the token).',
+    'Configuración copiada. Pégala donde quieras compartirla.': 'Configuration copied. Paste it wherever you want to share it.', 'Copia esta configuración:': 'Copy this configuration:',
+    'Eso no parece una configuración válida (JSON).': "That doesn't look like a valid configuration (JSON).", 'La configuración no tiene un tipo de fuente conocido.': "The configuration doesn't have a known source type.",
+    'Las fuentes de carpetas de tu equipo no se pueden importar: añádelas eligiendo la carpeta.': "Sources from folders on your computer can't be imported: add them by choosing the folder.",
+    'Ese tipo de fuente no está disponible en este navegador.': "That source type isn't available in this browser.",
+    'Formulario rellenado: revisa los datos y pulsa 🔍 Probar o Añadir fuente.': 'Form filled in: check the data and press 🔍 Test or Add source.',
+    'No quedó ningún enlace con esos filtros': 'No links left with those filters',
     'Los enlaces deben contener': 'Links must contain', '(automático)': '(automatic)', 'No encontré enlaces a capítulos en esa página': "I couldn't find chapter links on that page",
     'La página que lista los capítulos. El script detecta los enlaces y el arco de cada uno (por la dirección, el texto o el encabezado de su sección, p. ej. «Volume 2 | Arc 2»). Cada capítulo se descarga sólo cuando lo abres y el texto se extrae solo. Se actualiza una vez al día. Usa sitios que tengas permiso de leer.':
       'The page that lists the chapters. The script detects the links and the arc of each one (from the address, the link text or its section heading, e.g. “Volume 2 | Arc 2”). Each chapter is downloaded only when you open it and its text is extracted automatically. It refreshes once a day. Use sites you are allowed to read.',
@@ -502,6 +518,7 @@
     '✦ Volver a Witch Cult Reader': '✦ Back to Witch Cult Reader', '¿En qué idioma está este archivo? (código: en, es, ja…)': 'What language is this file in? (code: en, es, ja…)',
   };
   const UI_EN_RE = [
+    [/^El selector de la lista no es válido: (.*)$/, 'The list selector is not valid: $1'], [/^El selector de la lista no encontró enlaces: (.*)$/, 'The list selector found no links: $1'],
     [/^Traduciendo… (\d+)\/(\d+)$/, 'Translating… $1/$2'], [/^⏳ Google pidió una pausa; sigo en (\d+) s…$/, '⏳ Google asked for a pause; resuming in $1 s…'],
     [/^⚠ Google limitó las traducciones por un rato \(HTTP 429\)\. Espera unos minutos o usa otro motor\.$/, '⚠ Google is limiting translations for a while (HTTP 429). Wait a few minutes or use another engine.'], [/^(\d+)\/(\d+) traducidos$/, '$1/$2 translated'],
     [/^(\d+) archivos$/, '$1 files'], [/^(\d+) capítulos$/, '$1 chapters'], [/^Cargar los (\d+) índices$/, 'Load all $1 index pages'],
@@ -1283,20 +1300,54 @@ Reply ONLY with a JSON array of translated strings, with exactly the same number
     doc.querySelectorAll('script, style, noscript, template').forEach((x) => x.remove());
     const CH = /(chapter|prologue|interlude|intermission|epilogue|curtain|episode|cap[ií]tulo|appendix)/i;
     const urlOf = (a) => { try { const u = new URL(a.getAttribute('href'), base); u.hash = ''; return u; } catch { return null; } };
-    const filter = (src.cfg.filter || '').trim();
-    // Prefijo de la serie: el más común entre los enlaces que parecen capítulos
-    const links = Array.from(doc.querySelectorAll('a[href]')).map((a) => ({ a, u: urlOf(a) })).filter((x) => x.u && /^https?:$/.test(x.u.protocol));
+    // Opciones avanzadas (todas opcionales; varias entradas separadas por comas o saltos de línea)
+    const splitList = (s) => String(s || '').split(/[,\n]/).map((x) => x.trim()).filter(Boolean);
+    const filters = splitList(src.cfg.filter), excludes = splitList(src.cfg.exclude);
+    const listSel = (src.cfg.listSel || '').trim();
+    // Zona de la página donde buscar: toda, o sólo lo que marque el «selector de la lista»
+    let anchors;
+    if (listSel) {
+      let zone;
+      try { zone = Array.from(doc.querySelectorAll(listSel)); } catch { throw new Error('El selector de la lista no es válido: ' + listSel); }
+      const set = new Set();
+      for (const z of zone) { if (z.matches('a[href]')) set.add(z); z.querySelectorAll('a[href]').forEach((x) => set.add(x)); }
+      if (!set.size) throw new Error('El selector de la lista no encontró enlaces: ' + listSel);
+      anchors = [...set];
+    } else anchors = Array.from(doc.querySelectorAll('a[href]'));
+    const links = anchors.map((a) => ({ a, u: urlOf(a) })).filter((x) => x.u && /^https?:$/.test(x.u.protocol));
     let keep;
-    if (filter) keep = links.filter((x) => x.u.href.includes(filter));
+    if (filters.length) keep = links.filter((x) => filters.some((f) => x.u.href.includes(f)));
     else {
-      const count = new Map();
-      for (const x of links) if (x.u.host === base.host && CH.test(x.u.pathname)) { const pre = x.u.pathname.split('/').slice(0, 3).join('/'); count.set(pre, (count.get(pre) || 0) + 1); }
-      const best = [...count].sort((a, b) => b[1] - a[1])[0];
-      if (!best) throw new Error('No encontré enlaces a capítulos en esa página');
-      keep = links.filter((x) => (x.u.host === base.host && x.u.pathname.startsWith(best[0] + '/'))
+      // Se elige el prefijo MÁS PROFUNDO que reúna al menos el 80 % de los enlaces que parecen capítulos.
+      // Así "/novela/rezero/capitulo-1…" usa "/novela/rezero", y un sitio con una carpeta por arco
+      // ("/arc/arc-1/…", "/arc/arc-2/…") usa "/arc" en vez de quedarse con el arco más largo.
+      const chAll = links.filter((x) => x.u.host === base.host && CH.test(x.u.pathname));
+      const chMain = chAll.filter((x) => !x.a.closest('nav, header, footer'));
+      const chLinks = chMain.length ? chMain : chAll;   // si el índice vive dentro de un <nav>, se usa igual
+      if (!chLinks.length && !listSel) throw new Error('No encontré enlaces a capítulos en esa página');
+      const segsOf = (p) => p.split('/').filter(Boolean);
+      if (!chLinks.length) keep = links;   // zona elegida a mano sin enlaces «de capítulo»: se toman todos los suyos
+      else {
+      let best = null;
+      for (let d = 1; d <= 3; d++) {
+        const count = new Map();
+        for (const x of chLinks) { const s = segsOf(x.u.pathname); if (s.length > d) { const pre = '/' + s.slice(0, d).join('/'); count.set(pre, (count.get(pre) || 0) + 1); } }
+        const top = [...count].sort((a, b) => b[1] - a[1])[0];
+        if (top && top[1] >= chLinks.length * 0.8) best = top; else break;
+      }
+      if (!best) best = ['', chLinks.length];
+      // Profundidad típica de un capítulo: descarta páginas de arco/índice que comparten prefijo ("/arc/arc-1")
+      const depthCount = new Map();
+      for (const x of chLinks) { const n = segsOf(x.u.pathname).length; depthCount.set(n, (depthCount.get(n) || 0) + 1); }
+      const chDepth = [...depthCount].sort((a, b) => b[1] - a[1])[0][0];
+      keep = links.filter((x) => (x.u.host === base.host && x.u.pathname.startsWith(best[0] + '/')
+          && segsOf(x.u.pathname).length >= chDepth && (best[0] || CH.test(x.u.pathname)))   // sin carpeta común: sólo los que parecen capítulos
         // Capítulos alojados en otro sitio (el índice enlaza directo allí): también cuentan
         || (x.u.host !== base.host && CH.test(x.u.pathname.split('/').pop() || '') && !x.a.closest('nav, header, footer')));
+      }
     }
+    if (excludes.length) keep = keep.filter((x) => !excludes.some((f) => x.u.href.includes(f)));
+    if (!keep.length) throw new Error('No quedó ningún enlace con esos filtros');
     const keepSet = new Set(keep.map((x) => x.a));
     // Recorrido en orden del documento, recordando el último "Arc N" visto en un encabezado
     let ctx = null, seq = 0;   // ctx = { arc, folder }: vale sólo para los enlaces de su sección
@@ -2592,6 +2643,18 @@ html.wct-light #wct-root .wct-switch .star { left:auto; right:8px; color:#e7b53c
 #wct-root .wct-src-add[data-type=github] [data-t=github], #wct-root .wct-src-add[data-type=catalog] [data-t=catalog], #wct-root .wct-src-add[data-type=webindex] [data-t=webindex], #wct-root .wct-src-add[data-type=template] [data-t=template], #wct-root .wct-src-add[data-type=covers] [data-t=covers] { display:block; }
 #wct-root .wct-src-add[data-type=covers] > label:has([data-f=lang]), #wct-root .wct-src-add[data-type=covers] > label:has([data-f=policy]) { display:none; }
 #wct-root .wct-src-add [data-t=covers] textarea, #wct-root .wct-src-item textarea.covers { width:100%; min-height:7em; font-family:monospace; font-size:.85em; }
+#wct-root .wct-src-add[data-type=folder] [data-s=src-test], #wct-root .wct-src-add[data-type=local] [data-s=src-test], #wct-root .wct-src-add[data-type=template] [data-s=src-test] { display:none; }
+#wct-root .wct-src-import textarea.imp { width:100%; font-family:monospace; font-size:.85em; }
+#wct-root .wct-src-preview { font-size:13px; margin:.5em 0; max-height:22em; overflow:auto; }
+#wct-root .wct-src-preview:empty { display:none; }
+#wct-root .wct-src-preview .sum { margin:.3em 0; }
+#wct-root .wct-src-preview table { border-collapse:collapse; width:100%; }
+#wct-root .wct-src-preview th, #wct-root .wct-src-preview td { border-bottom:1px solid var(--wct-line); padding:.25em .4em; text-align:left; vertical-align:top; }
+#wct-root .wct-src-preview ul { margin:0; padding-left:1.1em; }
+#wct-root .wct-src-preview small { opacity:.65; }
+#wct-root .wct-src-preview .err, #wct-root .wct-src-edit .err { color:#e57373; }
+#wct-root .wct-src-edit label { display:flex; justify-content:space-between; gap:.6em; margin:.3em 0; }
+#wct-root .wct-src-edit input { flex:1; max-width:60%; }
 #wct-root .wct-src-pick { max-width:100%; flex:1 1 220px; background:var(--wct-bg); color:var(--wct-fg); border:1px solid var(--wct-line); padding:.2em .4em; font:inherit; }
 #wct-root .wct-src-note { flex-basis:100%; color:var(--wct-muted); }
 #wct-root .wct-src-note button, #wct-root .wct-src-note select { margin-left:.4em; }
@@ -3186,6 +3249,11 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
         <div class="wct-src-list"></div>
         <div class="wct-src-msg"></div>
         <details class="wct-src-add" data-type="${canLinkFolder() ? 'folder' : 'local'}"><summary>➕ Añadir fuente</summary>
+          <details class="wct-src-import"><summary class="hint">📋 Importar una configuración</summary>
+            <textarea class="imp" rows="3" placeholder='{"wctSource":1,"type":"webindex", …}'></textarea>
+            <div class="hint">Pega una configuración copiada con ⇪ (tuya o de otra persona). Sólo rellena el formulario: revisa los datos y luego pulsa Probar o Añadir fuente.</div>
+            <div class="row"><button class="wct-btn" data-s="src-import">Rellenar el formulario</button></div>
+          </details>
           <label>Tipo <select data-f="type">${Object.entries(SRC_TYPES).filter(([k]) => k !== 'folder' || canLinkFolder()).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join('')}</select></label>
           <label>Nombre <input data-f="name" placeholder="Ej.: WN WCT"></label>
           <label>Idioma de la fuente <input data-f="lang" list="wct-langs" value="en"></label>
@@ -3194,9 +3262,12 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
           <div data-t="local"><div class="hint">Elige una carpeta (con subcarpetas si quieres). Se reconocen .md, .txt, .html, .pdf y .epub cuyo nombre indique arco y capítulo ("Arc 5 Chapter 14", "Arc_7/…/Chapter_59B", "Interlude", "Curtain's Close"…). Se guarda una copia en el navegador; si cambias archivos usa ⟳. Las carpetas sincronizadas (Google Drive, OneDrive, Dropbox) también sirven.</div></div>
           <div data-t="webindex"><label>Página de la serie <input data-f="url" placeholder="https://…/series/…"></label>
             <div class="hint">La página que lista los capítulos. El script detecta los enlaces y el arco de cada uno (por la dirección, el texto o el encabezado de su sección, p. ej. «Volume 2 | Arc 2»). Cada capítulo se descarga sólo cuando lo abres y el texto se extrae solo. Se actualiza una vez al día. Usa sitios que tengas permiso de leer.</div>
-            <details><summary class="hint">Opciones avanzadas</summary>
+            <details class="wct-adv"><summary class="hint">Opciones avanzadas</summary>
               <label>Los enlaces deben contener <input data-f="filter" placeholder="/reader/mi-serie/"></label>
+              <label>Excluir enlaces que contengan <input data-f="exclude" placeholder="/tag/, /comments/"></label>
+              <label>Selector de la lista <input data-f="listSel" placeholder="main ul (opcional)"></label>
               <label>Selector del texto <input data-f="selector" placeholder="(automático)"></label>
+              <div class="hint">Déjalas vacías para la detección automática. «Contener» y «Excluir» aceptan varios textos separados por comas. «Selector de la lista» (CSS) limita la búsqueda a una zona de la página. Usa 🔍 Probar para ver el resultado antes de añadir.</div>
             </details></div>
           <div data-t="catalog"><label>URL del sitio <input data-f="url" placeholder="https://…"></label>
             <div class="hint">Para sitios de lectura cuya página principal incluye la lista de capítulos (id, carpeta y título). Sólo se lee esa lista; cada capítulo se descarga cuando lo abres. Se actualiza solo una vez al día. Usa sitios que tengas permiso de leer.</div>
@@ -3220,7 +3291,8 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
           <div data-t="covers"><label>Lista <textarea data-f="list" rows="5" placeholder="1 = https://…/arc1.jpg&#10;6 = https://…/arc6.png"></textarea></label>
             <label>o un archivo de lista en la web <input data-f="url" placeholder="https://…/covers.txt"></label>
             <div class="hint">Una línea por arco: «número = dirección de la imagen» (también vale «Arco 6: …»). El archivo en la web puede ser un .txt así o un JSON {"6": "https://…"}; sus rutas relativas se toman desde el propio archivo. Esta fuente no trae capítulos: sólo pone la imagen de cada arco. Puedes editarla después con ✎.</div></div>
-          <div class="row"><button class="wct-btn primary" data-s="src-add">Añadir fuente</button></div>
+          <div class="row"><button class="wct-btn" data-s="src-test">🔍 Probar</button><button class="wct-btn primary" data-s="src-add">Añadir fuente</button></div>
+          <div class="wct-src-preview"></div>
         </details>
 
         <h3>Glosario de nombres</h3>
@@ -3264,6 +3336,8 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
             <button data-sa="up" title="Más prioridad">↑</button><button data-sa="down" title="Menos prioridad">↓</button>
             <button data-sa="toggle">${s.enabled ? 'Desactivar' : 'Activar'}</button>
             ${s.type === 'covers' ? '<button data-sa="edit" title="Editar la lista de portadas">✎</button>' : ''}
+            ${s.type === 'webindex' ? '<button data-sa="edit" title="Editar las opciones de este sitio">✎</button>' : ''}
+            ${s.type !== 'folder' && s.type !== 'local' ? '<button data-sa="export" title="Copiar la configuración para compartirla">⇪</button>' : ''}
             ${s.type !== 'template' ? '<button data-sa="refresh" title="Reimportar / volver a escanear">⟳</button>' : ''}
             <button data-sa="del" title="Quitar">🗑</button>
           </div>
@@ -3302,30 +3376,124 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
       } finally { if (btn) btn.disabled = false; }
     }
 
+    // -- Vista previa («🔍 Probar»): escanea con un id temporal, resume lo detectado y lo borra --
+    const PREVIEW_TYPES = ['http', 'github', 'catalog', 'webindex', 'covers'];
+    function keyBrief(k) {
+      if (!k || !k.kind) return '';
+      if (k.kind === 'ch') return `<span>Cap.</span> ${esc(String(k.num))}`;
+      if (k.kind === 'multi') return `<span>Compilación</span> ${k.from}–${k.to >= 99999 ? '∞' : k.to}`;
+      const names = { inter: 'Interludio', finale: 'Final', prologue: 'Prólogo', extra: 'Extra', side: 'Historia paralela', frag: 'Fragmento' };
+      return `<span>${names[k.kind] || esc(k.kind)}</span>${k.ord ? ' ' + k.ord : ''}`;
+    }
+    function previewHTML(docs, r) {
+      const imgs = docs.filter((d) => d.fmt === 'img');
+      const texts = docs.filter((d) => d.fmt !== 'img');
+      const known = texts.filter((d) => d.keyStr || d.key?.kind === 'multi');
+      const unknown = texts.filter((d) => !(d.keyStr || d.key?.kind === 'multi'));
+      const groups = new Map();
+      const ord = (d) => d.key?.seq ?? (parseFloat(d.key?.num) || 0);
+      for (const d of known.sort((x, y) => ord(x) - ord(y) || x.path.localeCompare(y.path))) { const a = d.key?.arc ?? '?'; if (!groups.has(a)) groups.set(a, []); groups.get(a).push(d); }
+      const arcs = [...groups.keys()].sort((x, y) => (x === '?') - (y === '?') || x - y);
+      const nameOf = (d) => esc(d.label || d.path.split('/').pop());
+      const sample = (list) => list.slice(0, 3).map((d) => `<li>${keyBrief(d.key)} · ${nameOf(d)}</li>`).join('')
+        + (list.length > 4 ? '<li>…</li>' : '') + (list.length > 3 ? `<li>${keyBrief(list[list.length - 1].key)} · ${nameOf(list[list.length - 1])}</li>` : '');
+      let h = `<div class="sum"><b>${known.length}</b> <span>capítulos reconocidos</span>`
+        + (unknown.length ? ` · <b>${unknown.length}</b> <span>sin reconocer</span>` : '')
+        + (imgs.length ? ` · <b>${imgs.length}</b> <span>portadas</span>` : '')
+        + (r && r.files != null ? ` · <b>${r.files}</b> <span>enlaces o archivos revisados</span>` : '') + '</div>';
+      if (arcs.length) {
+        h += '<table><tr><th>Arco</th><th>Capítulos</th><th>Ejemplos</th></tr>' + arcs.map((a) => {
+          const list = groups.get(a);
+          return `<tr><td>${a === '?' ? '<span>Sin arco</span>' : a}</td><td>${list.length}</td><td><ul>${sample(list)}</ul></td></tr>`;
+        }).join('') + '</table>';
+      }
+      if (unknown.length) h += `<details><summary><span>Sin reconocer</span> (${unknown.length})</summary><ul>${unknown.slice(0, 30).map((d) => `<li>${nameOf(d)} <small>${esc(d.path)}</small></li>`).join('')}${unknown.length > 30 ? '<li>…</li>' : ''}</ul></details>`;
+      if (!known.length && !imgs.length) h += '<div class="err">No se reconoció ningún capítulo. Prueba con las opciones avanzadas.</div>';
+      return h;
+    }
+    async function previewSource(src, box, btn) {
+      const tmp = { ...src, id: 'preview-' + Date.now().toString(36), cfg: { ...src.cfg } };
+      if (btn) btn.disabled = true;
+      box.innerHTML = '<div class="hint">Probando…</div>';
+      try {
+        const r = await scanSource(tmp);
+        box.innerHTML = previewHTML(await DB.docsOf(tmp.id), r);
+      } catch (e) {
+        console.error('[WCT]', e);
+        box.innerHTML = `<div class="err">${esc('Error: ' + e.message)}</div>`;
+      } finally {
+        await DB.clearSource(tmp.id).catch(() => {});
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // -- Exportar / importar la configuración de una fuente (sólo datos; nunca el token) --
+    function exportSource(s) {
+      const cfg = { ...s.cfg }; const hadToken = !!cfg.token; delete cfg.token;
+      for (const k of Object.keys(cfg)) if (cfg[k] === '' || cfg[k] == null) delete cfg[k];
+      const json = JSON.stringify({ wctSource: 1, type: s.type, name: s.name, lang: s.lang, policy: s.policy, cfg });
+      const done = () => srcMsg(hadToken ? 'Configuración copiada (sin el token).' : 'Configuración copiada. Pégala donde quieras compartirla.');
+      const fallback = () => { prompt(tr('Copia esta configuración:'), json); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(json).then(done, fallback); else fallback();
+    }
+    function importSource(text) {
+      let o;
+      try { o = JSON.parse(String(text || '').trim()); } catch { return srcMsg('Eso no parece una configuración válida (JSON).', true); }
+      if (!o || typeof o !== 'object' || !o.type || !SRC_TYPES[o.type]) return srcMsg('La configuración no tiene un tipo de fuente conocido.', true);
+      if (o.type === 'folder' || o.type === 'local') return srcMsg('Las fuentes de carpetas de tu equipo no se pueden importar: añádelas eligiendo la carpeta.', true);
+      const sel = $('[data-f=type]', addBox);
+      if (![...sel.options].some((x) => x.value === o.type)) return srcMsg('Ese tipo de fuente no está disponible en este navegador.', true);
+      sel.value = o.type; addBox.dataset.type = o.type;
+      const put = (el, v) => { if (el && (typeof v === 'string' || typeof v === 'number')) el.value = String(v).slice(0, 4000); };
+      put($(':scope > label [data-f="name"]', addBox), o.name);
+      put($(':scope > label [data-f="lang"]', addBox), o.lang);
+      if (o.policy === 'asis' || o.policy === 'translate') put($(':scope > label [data-f="policy"]', addBox), o.policy);
+      const cfg = o.cfg && typeof o.cfg === 'object' ? o.cfg : {};
+      let adv = false;
+      for (const [k, v] of Object.entries(cfg)) {
+        if (k === 'token') continue;
+        const el = $(`[data-t="${o.type}"] [data-f="${k}"]`, addBox);
+        if (el) { put(el, v); if (el.closest('details.wct-adv, details:not(.wct-src-add):not(.wct-src-import)')) adv = true; }
+      }
+      $$(`[data-t="${o.type}"] details`, addBox).forEach((d) => { if (adv) d.open = true; });
+      $('.wct-src-import', addBox).open = false;
+      $('.wct-src-preview', addBox).innerHTML = '';
+      srcMsg('Formulario rellenado: revisa los datos y pulsa 🔍 Probar o Añadir fuente.');
+    }
+
+    // Lee el formulario «Añadir fuente» y arma el objeto fuente; devuelve { src } o { error }
+    function formSource() {
+      const err = (m) => ({ error: m });
+      const type = addBox.dataset.type;
+      const src = { id: 's' + Date.now().toString(36), type, name: field('name') || SRC_TYPES[type], lang: field('lang') || 'en', policy: field('policy') || 'translate', enabled: true, cfg: {} };
+      if (type === 'http') src.cfg.url = field('url');
+      if (type === 'webindex') {
+        Object.assign(src.cfg, { url: field('url'), filter: field('filter'), exclude: field('exclude'), listSel: field('listSel'), selector: field('selector') });
+        if (!field('name')) { try { src.name = new URL(src.cfg.url).hostname.replace(/^www\./, ''); } catch { /* se avisa abajo */ } }
+      }
+      if (type === 'catalog') {
+        Object.assign(src.cfg, { url: field('url'), textTpl: field('textTpl'), pdfTpl: field('pdfTpl'), imageTpl: field('imageTpl'), pageTpl: field('pageTpl') });
+        if (!field('name')) { try { src.name = new URL(src.cfg.url).hostname.replace(/^www\./, ''); } catch { /* URL inválida: se avisa abajo */ } }
+      }
+      if (type === 'github') Object.assign(src.cfg, { repo: field('repo'), branch: field('branch'), path: field('path'), token: field('token') });
+      if (type === 'template') Object.assign(src.cfg, { url: field('url'), selector: field('selector'), titleSelector: field('titleSelector') });
+      if (type === 'covers') {
+        Object.assign(src.cfg, { list: field('list'), url: field('url') });
+        if (!src.cfg.list && !src.cfg.url) return err('Escribe al menos una línea (p. ej. «6 = https://…/arc6.jpg») o la dirección de un archivo de lista.', true);
+        if (src.cfg.url && !/^https?:\/\//.test(src.cfg.url)) return err('Escribe una URL que empiece con http:// o https://', true);
+        if (src.name === SRC_TYPES.covers) src.name = 'Portadas';
+      }
+      if ((type === 'http' || type === 'template' || type === 'catalog' || type === 'webindex') && !/^https?:\/\//.test(src.cfg.url || '')) return err('Escribe una URL que empiece con http:// o https://', true);
+      if (type === 'github' && !/^[\w.-]+\/[\w.-]+/.test(src.cfg.repo.replace(/^https?:\/\/github\.com\//, ''))) return err('Escribe el repositorio como usuario/repositorio', true);
+      return { src };
+    }
+
     panel.addEventListener('click', async (e) => {
       const add = e.target.closest('[data-s="src-add"]');
       if (add) {
-        const type = addBox.dataset.type;
-        const src = { id: 's' + Date.now().toString(36), type, name: field('name') || SRC_TYPES[type], lang: field('lang') || 'en', policy: field('policy') || 'translate', enabled: true, cfg: {} };
-        if (type === 'http') src.cfg.url = field('url');
-        if (type === 'webindex') {
-          Object.assign(src.cfg, { url: field('url'), filter: field('filter'), selector: field('selector') });
-          if (!field('name')) { try { src.name = new URL(src.cfg.url).hostname.replace(/^www\./, ''); } catch { /* se avisa abajo */ } }
-        }
-        if (type === 'catalog') {
-          Object.assign(src.cfg, { url: field('url'), textTpl: field('textTpl'), pdfTpl: field('pdfTpl'), imageTpl: field('imageTpl'), pageTpl: field('pageTpl') });
-          if (!field('name')) { try { src.name = new URL(src.cfg.url).hostname.replace(/^www\./, ''); } catch { /* URL inválida: se avisa abajo */ } }
-        }
-        if (type === 'github') Object.assign(src.cfg, { repo: field('repo'), branch: field('branch'), path: field('path'), token: field('token') });
-        if (type === 'template') Object.assign(src.cfg, { url: field('url'), selector: field('selector'), titleSelector: field('titleSelector') });
-        if (type === 'covers') {
-          Object.assign(src.cfg, { list: field('list'), url: field('url') });
-          if (!src.cfg.list && !src.cfg.url) return srcMsg('Escribe al menos una línea (p. ej. «6 = https://…/arc6.jpg») o la dirección de un archivo de lista.', true);
-          if (src.cfg.url && !/^https?:\/\//.test(src.cfg.url)) return srcMsg('Escribe una URL que empiece con http:// o https://', true);
-          if (src.name === SRC_TYPES.covers) src.name = 'Portadas';
-        }
-        if ((type === 'http' || type === 'template' || type === 'catalog' || type === 'webindex') && !/^https?:\/\//.test(src.cfg.url || '')) return srcMsg('Escribe una URL que empiece con http:// o https://', true);
-        if (type === 'github' && !/^[\w.-]+\/[\w.-]+/.test(src.cfg.repo.replace(/^https?:\/\/github\.com\//, ''))) return srcMsg('Escribe el repositorio como usuario/repositorio', true);
+        const f = formSource();
+        if (f.error) return srcMsg(f.error, true);
+        const src = f.src;
         const r = await fillSource(src, add, true);
         if (!r) return;
         S.sources = [...sources(), src]; S.useSources = true; save(); sourcesChanged = true;
@@ -3334,10 +3502,51 @@ html.wct-light #wct-root .seg button.on { background:#796BAE; color:#fff; border
         renderSourceList();
         return;
       }
+      const test = e.target.closest('[data-s="src-test"]');
+      if (test) {
+        const f = formSource();
+        if (f.error) return srcMsg(f.error, true);
+        if (!PREVIEW_TYPES.includes(f.src.type)) return srcMsg('Este tipo de fuente no tiene vista previa.', true);
+        srcMsg('');
+        return previewSource(f.src, $('.wct-src-preview', addBox), test);
+      }
+      if (e.target.closest('[data-s="src-import"]')) return importSource($('.wct-src-import .imp', addBox).value);
       const sa = e.target.closest('[data-sa]'); if (!sa) return;
       const id = sa.closest('[data-id]').dataset.id;
       const list = sources().slice(); const i = list.findIndex((s) => s.id === id); if (i < 0) return;
       const act = sa.dataset.sa;
+      if (act === 'export') return exportSource(list[i]);
+      if (act === 'edit' && list[i].type === 'webindex') {   // editar las opciones de un sitio web con índice
+        const item = sa.closest('.wct-src-item');
+        if ($('.wct-src-edit', item)) return;
+        item.insertAdjacentHTML('beforeend', `<div class="wct-src-edit" style="flex-basis:100%">
+          <label>Página de la serie <input data-e="url"></label>
+          <label>Los enlaces deben contener <input data-e="filter" placeholder="/reader/mi-serie/"></label>
+          <label>Excluir enlaces que contengan <input data-e="exclude" placeholder="/tag/, /comments/"></label>
+          <label>Selector de la lista <input data-e="listSel" placeholder="main ul (opcional)"></label>
+          <label>Selector del texto <input data-e="selector" placeholder="(automático)"></label>
+          <div class="row"><button class="wct-btn" data-e-test>🔍 Probar</button><button class="wct-btn primary" data-e-save>Guardar y volver a escanear</button></div>
+          <div class="wct-src-preview"></div></div>`);
+        const ed = $('.wct-src-edit', item);
+        for (const k of ['url', 'filter', 'exclude', 'listSel', 'selector']) $(`[data-e="${k}"]`, ed).value = list[i].cfg[k] || '';
+        const edited = () => {
+          const cfg = { ...list[i].cfg };
+          for (const k of ['url', 'filter', 'exclude', 'listSel', 'selector']) cfg[k] = $(`[data-e="${k}"]`, ed).value.trim();
+          return { ...list[i], cfg };
+        };
+        $('[data-e-test]', ed).onclick = (ev) => {
+          const src = edited();
+          if (!/^https?:\/\//.test(src.cfg.url)) return srcMsg('Escribe una URL que empiece con http:// o https://', true);
+          previewSource(src, $('.wct-src-preview', ed), ev.target);
+        };
+        $('[data-e-save]', ed).onclick = async (ev) => {
+          const src = edited();
+          if (!/^https?:\/\//.test(src.cfg.url)) return srcMsg('Escribe una URL que empiece con http:// o https://', true);
+          if (!(await fillSource(src, ev.target))) return;
+          S.sources = sources().map((x) => (x.id === src.id ? src : x)); save(); sourcesChanged = true; renderSourceList();
+        };
+        return;
+      }
       if (act === 'edit') {   // editar la lista de portadas en el mismo panel
         const item = sa.closest('.wct-src-item');
         if ($('textarea.covers', item)) return;

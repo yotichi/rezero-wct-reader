@@ -1,7 +1,7 @@
 # Documentación del código — Syosetu → Witch Cult Reader
 
 Esta guía explica **qué hace cada apartado** de
-[`syosetu-wct-reader.user.js`](syosetu-wct-reader.user.js) (versión 1.17.1).
+[`syosetu-wct-reader.user.js`](syosetu-wct-reader.user.js) (versión 1.18.0).
 El propio script lleva ahora comentarios de cabecera en cada sección; este
 documento es la versión larga: responsabilidades, funciones clave, datos que
 se guardan y recorridos completos.
@@ -106,18 +106,18 @@ cuánto y cuándo se pide la traducción cuando ésta se muestra.
 |---|---|---|---|
 | 0 | [Mapa del script](syosetu-wct-reader.user.js#L43) | 43–93 | Comentario de cabecera: recorrido, índice de secciones y convenciones. |
 | 1 | [CONFIGURACIÓN](syosetu-wct-reader.user.js#L94) | 94–365 | Constantes, ajustes por defecto, estado `S`, arcos, etiquetas y títulos japoneses. |
-| 2 | [INTERFACE LANGUAGE](syosetu-wct-reader.user.js#L366) | 366–589 | Traducción de los textos de la interfaz español → inglés. |
-| 3 | [UTILIDADES](syosetu-wct-reader.user.js#L590) | 590–652 | `$`, `$$`, `esc`, `hash`, `http`, `pool`, `clearCache`… |
-| 4 | [GLOSARIO](syosetu-wct-reader.user.js#L653) | 653–684 | Reemplazo de nombres antes de traducir. |
-| 5 | [MOTORES DE TRADUCCIÓN](syosetu-wct-reader.user.js#L685) | 685–885 | Clientes de Google, DeepL, OpenAI-compatible, Claude y DeepSeek; lotes. |
-| 6 | [FUENTES PROPIAS](syosetu-wct-reader.user.js#L886) | 886–2262 | Escaneo, almacenamiento, lectura de formatos y emparejamiento con episodios. |
-| 7 | [CONTROLADOR DE TRADUCCIÓN POR PARTES](syosetu-wct-reader.user.js#L2263) | 2263–2351 | `makeTranslator()`: cola, caché, pereza por scroll, pausa y cancelación. |
-| 8 | [ESTILOS](syosetu-wct-reader.user.js#L2352) | 2352–2697 | Todo el CSS en un `GM_addStyle`. |
-| 9 | [ESQUELETO COMÚN](syosetu-wct-reader.user.js#L2698) | 2698–3079 | Detección de página, raíz, anuncios, barra lateral, opciones de lectura, `shell()`. |
-| 10 | [PANEL DE AJUSTES](syosetu-wct-reader.user.js#L3080) | 3080–3410 | Formulario de ajustes y gestión de fuentes. |
-| 11 | [PÁGINA DE CAPÍTULO](syosetu-wct-reader.user.js#L3411) | 3411–3939 | Extraer y pintar el capítulo, traducir, fuentes, raw, buscador manual. |
-| 12 | [PÁGINA DE ÍNDICE](syosetu-wct-reader.user.js#L3940) | 3940–4299 | Lista, arcos, «¿Viste el anime?», traducción del índice, 📚, paginado. |
-| 13 | [ARRANQUE](syosetu-wct-reader.user.js#L4300) | 4300–4315 | `try { renderChapter() o renderIndex() } catch { restaurar }`. |
+| 2 | [INTERFACE LANGUAGE](syosetu-wct-reader.user.js#L366) | 366–606 | Traducción de los textos de la interfaz español → inglés. |
+| 3 | [UTILIDADES](syosetu-wct-reader.user.js#L607) | 607–669 | `$`, `$$`, `esc`, `hash`, `http`, `pool`, `clearCache`… |
+| 4 | [GLOSARIO](syosetu-wct-reader.user.js#L670) | 670–701 | Reemplazo de nombres antes de traducir. |
+| 5 | [MOTORES DE TRADUCCIÓN](syosetu-wct-reader.user.js#L702) | 702–902 | Clientes de Google, DeepL, OpenAI-compatible, Claude y DeepSeek; lotes. |
+| 6 | [FUENTES PROPIAS](syosetu-wct-reader.user.js#L903) | 903–2313 | Escaneo, almacenamiento, lectura de formatos y emparejamiento con episodios. |
+| 7 | [CONTROLADOR DE TRADUCCIÓN POR PARTES](syosetu-wct-reader.user.js#L2314) | 2314–2402 | `makeTranslator()`: cola, caché, pereza por scroll, pausa y cancelación. |
+| 8 | [ESTILOS](syosetu-wct-reader.user.js#L2403) | 2403–2760 | Todo el CSS en un `GM_addStyle`. |
+| 9 | [ESQUELETO COMÚN](syosetu-wct-reader.user.js#L2761) | 2761–3142 | Detección de página, raíz, anuncios, barra lateral, opciones de lectura, `shell()`. |
+| 10 | [PANEL DE AJUSTES](syosetu-wct-reader.user.js#L3143) | 3143–3619 | Formulario de ajustes y gestión de fuentes. |
+| 11 | [PÁGINA DE CAPÍTULO](syosetu-wct-reader.user.js#L3620) | 3620–4148 | Extraer y pintar el capítulo, traducir, fuentes, raw, buscador manual. |
+| 12 | [PÁGINA DE ÍNDICE](syosetu-wct-reader.user.js#L4149) | 4149–4508 | Lista, arcos, «¿Viste el anime?», traducción del índice, 📚, paginado. |
+| 13 | [ARRANQUE](syosetu-wct-reader.user.js#L4509) | 4509–4524 | `try { renderChapter() o renderIndex() } catch { restaurar }`. |
 
 Los banners son comentarios de bloque `/* ===== ... ===== */`; el título en
 mayúsculas es único y sirve para saltar a la sección con buscar en el editor.
@@ -197,7 +197,7 @@ Estas funciones son también la base del emparejamiento con fuentes propias
 
 ## 4. Idioma de la interfaz
 
-Sección [L366](syosetu-wct-reader.user.js#L366)–[L589](syosetu-wct-reader.user.js#L589).
+Sección [L366](syosetu-wct-reader.user.js#L366)–[L606](syosetu-wct-reader.user.js#L606).
 No confundir con `S.lang`: aquí sólo se traducen los textos fijos de la
 interfaz (botones, etiquetas, mensajes). El contenido de lectura sigue su
 propio camino.
@@ -205,18 +205,18 @@ propio camino.
 - **Idioma fuente: español.** Las cadenas del código ya están en español y se
   usan como clave. `UI_EN` (L387) es el diccionario inglés exacto; `UI_EN_RE`
   son expresiones regulares para mensajes con números o partes variables.
-  `UI_DICTS` (L530) registra el diccionario.
-- `uiCode()` ([L531](syosetu-wct-reader.user.js#L531)): devuelve `S.uiLang`
+  `UI_DICTS` (L547) registra el diccionario.
+- `uiCode()` ([L548](syosetu-wct-reader.user.js#L548)): devuelve `S.uiLang`
   si no es `auto`; si lo es, `es` cuando el primer idioma del navegador empieza
   por `es` y `en` en cualquier otro caso.
-- `tr(s)` ([L538](syosetu-wct-reader.user.js#L538)): busca la cadena exacta;
+- `tr(s)` ([L555](syosetu-wct-reader.user.js#L555)): busca la cadena exacta;
   si no está, prueba las regex de `UI_EN_RE` (traduciendo también los grupos
   internos). Conserva los espacios de los extremos.
-- `localize(node)` ([L559](syosetu-wct-reader.user.js#L559)): traduce nodos de
+- `localize(node)` ([L576](syosetu-wct-reader.user.js#L576)): traduce nodos de
   texto y atributos `title`/`placeholder` dentro de un nodo. Se salta lo que
-  coincida con `I18N_SKIP` (L558): títulos de episodios, párrafos, contenido
+  coincida con `I18N_SKIP` (L575): títulos de episodios, párrafos, contenido
   de fuentes, campos de formulario, etc., para no tocar contenido de lectura.
-- `watchI18n(rootEl)` ([L571](syosetu-wct-reader.user.js#L571)): llama a
+- `watchI18n(rootEl)` ([L588](syosetu-wct-reader.user.js#L588)): llama a
   `localize(root)` y deja un `MutationObserver` que vuelve a traducir los
   nodos nuevos o modificados (listas, barras, modales creados después).
 
@@ -228,22 +228,22 @@ no se añade, en inglés se verá el texto en español.
 
 ## 5. Utilidades y glosario
 
-### 5.1 Utilidades ([L590](syosetu-wct-reader.user.js#L590)–[L652](syosetu-wct-reader.user.js#L652))
+### 5.1 Utilidades ([L607](syosetu-wct-reader.user.js#L607)–[L669](syosetu-wct-reader.user.js#L669))
 
 | Helper | Línea | Qué hace |
 |---|---|---|
-| `$` / `$$` | 605–606 | `querySelector` / `querySelectorAll` convertido a array. |
-| `esc(s)` | 607 | Escapa `& < > " '`. Se usa al insertar cualquier dato externo en HTML generado. |
-| `txt(el)` | 608 | `textContent` con espacios normalizados y recortados. |
-| `hash(s)` | 609 | djb2 → base36. Es la clave de las cachés de traducción de líneas. |
-| `uiLang(code)` | [L612](syosetu-wct-reader.user.js#L612) | Nombre del idioma en el idioma de la interfaz (para mostrar). |
-| `langName(code)` | [L616](syosetu-wct-reader.user.js#L616) | Nombre del idioma en inglés (para los prompts de IA). |
-| `httpMsg(r)` | [L621](syosetu-wct-reader.user.js#L621) | Convierte una respuesta de error en un mensaje corto: `HTTP n` + título o texto recortado. |
-| `http(opts)` | [L626](syosetu-wct-reader.user.js#L626) | Promesa sobre `GM_xmlhttpRequest`, timeout de 90 s. Resuelve si 2xx; si no, rechaza con `Error` y `.status`. |
-| `pool(items, n, fn)` | [L638](syosetu-wct-reader.user.js#L638) | Ejecuta `fn` con `n` workers concurrentes y devuelve los resultados en el orden original. |
-| `clearCache()` | [L647](syosetu-wct-reader.user.js#L647) | Borra las claves de GM que empiezan por `ch:`, `idx:` o `src:` y avisa con `alert`. No toca IndexedDB ni las demás claves. |
+| `$` / `$$` | 622–623 | `querySelector` / `querySelectorAll` convertido a array. |
+| `esc(s)` | 624 | Escapa `& < > " '`. Se usa al insertar cualquier dato externo en HTML generado. |
+| `txt(el)` | 625 | `textContent` con espacios normalizados y recortados. |
+| `hash(s)` | 626 | djb2 → base36. Es la clave de las cachés de traducción de líneas. |
+| `uiLang(code)` | [L629](syosetu-wct-reader.user.js#L629) | Nombre del idioma en el idioma de la interfaz (para mostrar). |
+| `langName(code)` | [L633](syosetu-wct-reader.user.js#L633) | Nombre del idioma en inglés (para los prompts de IA). |
+| `httpMsg(r)` | [L638](syosetu-wct-reader.user.js#L638) | Convierte una respuesta de error en un mensaje corto: `HTTP n` + título o texto recortado. |
+| `http(opts)` | [L643](syosetu-wct-reader.user.js#L643) | Promesa sobre `GM_xmlhttpRequest`, timeout de 90 s. Resuelve si 2xx; si no, rechaza con `Error` y `.status`. |
+| `pool(items, n, fn)` | [L655](syosetu-wct-reader.user.js#L655) | Ejecuta `fn` con `n` workers concurrentes y devuelve los resultados en el orden original. |
+| `clearCache()` | [L664](syosetu-wct-reader.user.js#L664) | Borra las claves de GM que empiezan por `ch:`, `idx:` o `src:` y avisa con `alert`. No toca IndexedDB ni las demás claves. |
 
-### 5.2 Glosario ([L653](syosetu-wct-reader.user.js#L653)–[L684](syosetu-wct-reader.user.js#L684))
+### 5.2 Glosario ([L670](syosetu-wct-reader.user.js#L670)–[L701](syosetu-wct-reader.user.js#L701))
 
 Formato de `S.glossary`: una entrada por línea, `japonés = traducción`, líneas
 con `#` como comentario. `glossary()` convierte cada entrada en un objeto
@@ -265,23 +265,23 @@ Uso:
 
 ## 6. Motores de traducción
 
-Sección [L685](syosetu-wct-reader.user.js#L685)–[L885](syosetu-wct-reader.user.js#L885).
+Sección [L702](syosetu-wct-reader.user.js#L702)–[L902](syosetu-wct-reader.user.js#L902).
 
 ### 6.1 Piezas
 
 | Pieza | Línea | Qué hace |
 |---|---|---|
-| `GQ`, `gNotify`, `gQueue`, `G_BACKOFF` | [L716](syosetu-wct-reader.user.js#L716) | Cola global del Google gratuito. |
-| `googleOne` / `googleBatch` | [L729](syosetu-wct-reader.user.js#L729) / [L758](syosetu-wct-reader.user.js#L758) | Llaman a `translate.googleapis.com/translate_a/single`. |
-| `deeplLang` / `deeplBatch` | [L765](syosetu-wct-reader.user.js#L765) / [L769](syosetu-wct-reader.user.js#L769) | Traducción con la API de DeepL. |
-| `llmPrompt(tl)` | [L781](syosetu-wct-reader.user.js#L781) | Prompt de traductor literario con el glosario incluido. |
-| `parseArr(t, n)` | [L789](syosetu-wct-reader.user.js#L789) | Extrae el array JSON de la respuesta de la IA; exige exactamente `n` elementos. |
-| `openaiBatch` | [L794](syosetu-wct-reader.user.js#L794) | `S.llmUrl` + `/chat/completions` (OpenAI, OpenRouter, LM Studio…). |
-| `deepseekBatch` | [L807](syosetu-wct-reader.user.js#L807) | `api.deepseek.com/chat/completions`. |
-| `anthropicBatch` | [L826](syosetu-wct-reader.user.js#L826) | `api.anthropic.com/v1/messages`. |
-| `translateBatch(lines, tl, prov, sl)` | [L843](syosetu-wct-reader.user.js#L843) | Elige motor y aplica la política de reintento. |
-| `LIMITS` | [L857](syosetu-wct-reader.user.js#L857) | `[máx. caracteres, máx. líneas]` por lote: Google `[1800, 80]`, DeepL `[6000, 50]`, IA `[2500, 60]`. |
-| `translateLines(...)` | [L860](syosetu-wct-reader.user.js#L860) | Orquesta el troceado, paralelismo, progreso y cancelación. |
+| `GQ`, `gNotify`, `gQueue`, `G_BACKOFF` | [L733](syosetu-wct-reader.user.js#L733) | Cola global del Google gratuito. |
+| `googleOne` / `googleBatch` | [L746](syosetu-wct-reader.user.js#L746) / [L775](syosetu-wct-reader.user.js#L775) | Llaman a `translate.googleapis.com/translate_a/single`. |
+| `deeplLang` / `deeplBatch` | [L782](syosetu-wct-reader.user.js#L782) / [L786](syosetu-wct-reader.user.js#L786) | Traducción con la API de DeepL. |
+| `llmPrompt(tl)` | [L798](syosetu-wct-reader.user.js#L798) | Prompt de traductor literario con el glosario incluido. |
+| `parseArr(t, n)` | [L806](syosetu-wct-reader.user.js#L806) | Extrae el array JSON de la respuesta de la IA; exige exactamente `n` elementos. |
+| `openaiBatch` | [L811](syosetu-wct-reader.user.js#L811) | `S.llmUrl` + `/chat/completions` (OpenAI, OpenRouter, LM Studio…). |
+| `deepseekBatch` | [L824](syosetu-wct-reader.user.js#L824) | `api.deepseek.com/chat/completions`. |
+| `anthropicBatch` | [L843](syosetu-wct-reader.user.js#L843) | `api.anthropic.com/v1/messages`. |
+| `translateBatch(lines, tl, prov, sl)` | [L860](syosetu-wct-reader.user.js#L860) | Elige motor y aplica la política de reintento. |
+| `LIMITS` | [L874](syosetu-wct-reader.user.js#L874) | `[máx. caracteres, máx. líneas]` por lote: Google `[1800, 80]`, DeepL `[6000, 50]`, IA `[2500, 60]`. |
+| `translateLines(...)` | [L877](syosetu-wct-reader.user.js#L877) | Orquesta el troceado, paralelismo, progreso y cancelación. |
 
 ### 6.2 Google gratuito: cola y backoff
 
@@ -355,7 +355,7 @@ provOverride, isCancelled)`.
 
 ## 7. Fuentes propias
 
-Sección [L886](syosetu-wct-reader.user.js#L886)–[L2262](syosetu-wct-reader.user.js#L2262).
+Sección [L903](syosetu-wct-reader.user.js#L903)–[L2313](syosetu-wct-reader.user.js#L2313).
 Es la parte más grande del script. Permite leer traducciones propias (o el raw
 japonés) en lugar de la traducción automática.
 
@@ -377,7 +377,7 @@ Las fuentes viven en `S.sources` (array). Cada una:
 ```
 
 - `sources()` devuelve `S.sources`; `srcById(id)` busca una; `activeSources()`
-  ([L1106](syosetu-wct-reader.user.js#L1106)) devuelve sólo las habilitadas y
+  ([L1123](syosetu-wct-reader.user.js#L1123)) devuelve sólo las habilitadas y
   **sólo si `S.useSources` es verdadero**.
 - El orden del array es la prioridad (se puede cambiar con ↑/↓ en Ajustes).
 - `policy: 'asis'` significa «mostrar tal cual»: la fuente se muestra pero no
@@ -387,11 +387,11 @@ Las fuentes viven en `S.sources` (array). Cada una:
 
 ### 7.2 Emparejar archivos con episodios (`KEYS-START` … `KEYS-END`)
 
-Delimitado por `/*KEYS-START*/` y `/*KEYS-END*/` (L923–L1016). Conserva esos
+Delimitado por `/*KEYS-START*/` y `/*KEYS-END*/` (L940–L1033). Conserva esos
 marcadores: delimitan el bloque de emparejamiento.
 
 Un archivo propio se identifica por su ruta y nombre. `fileKey(path)`
-([L950](syosetu-wct-reader.user.js#L950)) deduce `{ arc, kind, num, from, to,
+([L967](syosetu-wct-reader.user.js#L967)) deduce `{ arc, kind, num, from, to,
 seq, ord }`:
 
 - **Arco**: segmento o nombre con `Arc N`; también el patrón `aN-...`.
@@ -405,15 +405,15 @@ seq, ord }`:
 - **Volumen completo**: un EPUB o PDF dentro de una carpeta de arco sin
   capítulo en el nombre se marca como `multi` de `0` a `99999` (lo decide
   `buildDocs`).
-- `arcOfImage(path)` ([L930](syosetu-wct-reader.user.js#L930)) reconoce
+- `arcOfImage(path)` ([L947](syosetu-wct-reader.user.js#L947)) reconoce
   portadas de arco: `arc6.jpg`, `Arco 6 portada.png`, `第六章.webp`,
   `Arc 6…/cover.jpg`… y devuelve el número de arco. Descarta nombres que
   parezcan de capítulo.
 
-`assignOrdinals(docs)` ([L977](syosetu-wct-reader.user.js#L977)) numera los
+`assignOrdinals(docs)` ([L994](syosetu-wct-reader.user.js#L994)) numera los
 interludios y finales dentro de cada grupo
 `fuente|carpeta|arco|tipo` ordenando por el número inicial del archivo y luego
-por ruta. `keyString(k)` ([L992](syosetu-wct-reader.user.js#L992)) produce la
+por ruta. `keyString(k)` ([L1009](syosetu-wct-reader.user.js#L1009)) produce la
 clave canónica:
 
 | Tipo | Clave |
@@ -424,7 +424,7 @@ clave canónica:
 | Prólogo / extra / side / frag | `arco\|tipo` |
 | Imagen de portada | `img\|arco` |
 
-`episodeKey(title, n, eplist)` ([L1000](syosetu-wct-reader.user.js#L1000))
+`episodeKey(title, n, eplist)` ([L1017](syosetu-wct-reader.user.js#L1017))
 calcula la clave equivalente para un episodio de syosetu. Para capítulos usa
 `parseTitle` y la clave directa. Para interludios y finales necesita la lista
 completa de episodios (`eplist`): cuenta cuántos del mismo tipo y arco hay
@@ -433,7 +433,7 @@ emparejar con seguridad). El prólogo cuenta como arco 1.
 
 ### 7.3 IndexedDB `wct-reader` (v3)
 
-`DB` ([L1022](syosetu-wct-reader.user.js#L1022)) encapsula la base:
+`DB` ([L1039](syosetu-wct-reader.user.js#L1039)) encapsula la base:
 
 | Almacén | Clave | Contenido |
 |---|---|---|
@@ -451,7 +451,7 @@ Métodos de `DB`: `putDocs`, `putContent`, `getDoc`, `getContent`, `byKey`,
 `clearSource`, `replaceDocs`. Los rangos de clave usan
 `IDBKeyRange.bound(src + '|', src + '|\uffff')`.
 
-`buildDocs(src, entries)` ([L1110](syosetu-wct-reader.user.js#L1110)) es el
+`buildDocs(src, entries)` ([L1127](syosetu-wct-reader.user.js#L1127)) es el
 punto común de todos los escáneres: recibe `{path, url?, ver?, seq?, image?,
 page?, label?}` y devuelve los documentos listos para `docs`, incluidas las
 imágenes de portada.
@@ -460,21 +460,42 @@ imágenes de portada.
 
 | `type` | Escáner | Cómo obtiene la lista | Cómo se lee el contenido luego |
 |---|---|---|---|
-| `folder` | `linkFolder()` + `scanFolder()` ([L1157](syosetu-wct-reader.user.js#L1157), [L1163](syosetu-wct-reader.user.js#L1163)) | `showDirectoryPicker()` (File System Access API). Recorre nombres hasta profundidad 6; sólo guarda docs y el handle. | `loadRaw`/`loadBlob` piden permiso (`ensurePermission`) y leen el archivo directo del disco. |
-| `local` | `pickFolder()` + `importLocal()` ([L1134](syosetu-wct-reader.user.js#L1134), [L1146](syosetu-wct-reader.user.js#L1146)) | `<input type=file webkitdirectory>`; guarda docs + copias `File` en `content`. | `DB.getContent(doc.id)`. |
-| `catalog` | `scanCatalog()` ([L1236](syosetu-wct-reader.user.js#L1236)) | Lee una página de lector que incrusta su catálogo en JSON; extrae carpetas y capítulos con regex, arma las URL con las plantillas configurables (`{base}`, `{id}`, `{imageId}`). | Descarga la URL del doc (markdown/pdf) o la página. |
-| `http` | `scanHttp()` ([L1189](syosetu-wct-reader.user.js#L1189)) | Recorre listados de directorios enlazados (`python -m http.server`, nginx autoindex…) hasta profundidad 5, concurrencia 4. | `http()` GET de la URL del doc. |
-| `github` | `scanGithub()` ([L1216](syosetu-wct-reader.user.js#L1216)) | API de GitHub (`/repos/.../git/trees/...?recursive=1`), rama predeterminada si no se indica; filtra por subcarpeta; `url` = raw.githubusercontent.com. Token opcional. | GET de la URL raw (con token si es repo privado). |
-| `webindex` | `scanWebIndex()` ([L1278](syosetu-wct-reader.user.js#L1278)) | Descarga una página-índice y detecta enlaces a capítulos por la URL, el texto, el host externo o el encabezado de su sección (`Arc N`, `Volume N \| Arc N`). | Descarga cada capítulo y extrae el contenedor con `htmlToContent` (selector configurable o heurística). |
-| `template` | no tiene escáner; `templateUrl()` ([L1393](syosetu-wct-reader.user.js#L1393)) | No guarda docs: arma la URL de cada episodio con `{arc}`, `{ch}`, `{CH}`, `{ep}`, `{ncode}`, `{kind}`. | Descarga esa URL como HTML y extrae con `selector`/`titleSelector`. |
-| `covers` | `parseCoverList()` + `scanCovers()` ([L1346](syosetu-wct-reader.user.js#L1346), [L1370](syosetu-wct-reader.user.js#L1370)) | Lista pegado (`6 = https://…/arc6.jpg`) o URL a `.txt`/JSON; también `https://…` por línea. Sólo crea docs de imagen `img\|N`. | `arcImageURL()` descarga/usa la URL. |
+| `folder` | `linkFolder()` + `scanFolder()` ([L1174](syosetu-wct-reader.user.js#L1174), [L1180](syosetu-wct-reader.user.js#L1180)) | `showDirectoryPicker()` (File System Access API). Recorre nombres hasta profundidad 6; sólo guarda docs y el handle. | `loadRaw`/`loadBlob` piden permiso (`ensurePermission`) y leen el archivo directo del disco. |
+| `local` | `pickFolder()` + `importLocal()` ([L1151](syosetu-wct-reader.user.js#L1151), [L1163](syosetu-wct-reader.user.js#L1163)) | `<input type=file webkitdirectory>`; guarda docs + copias `File` en `content`. | `DB.getContent(doc.id)`. |
+| `catalog` | `scanCatalog()` ([L1253](syosetu-wct-reader.user.js#L1253)) | Lee una página de lector que incrusta su catálogo en JSON; extrae carpetas y capítulos con regex, arma las URL con las plantillas configurables (`{base}`, `{id}`, `{imageId}`). | Descarga la URL del doc (markdown/pdf) o la página. |
+| `http` | `scanHttp()` ([L1206](syosetu-wct-reader.user.js#L1206)) | Recorre listados de directorios enlazados (`python -m http.server`, nginx autoindex…) hasta profundidad 5, concurrencia 4. | `http()` GET de la URL del doc. |
+| `github` | `scanGithub()` ([L1233](syosetu-wct-reader.user.js#L1233)) | API de GitHub (`/repos/.../git/trees/...?recursive=1`), rama predeterminada si no se indica; filtra por subcarpeta; `url` = raw.githubusercontent.com. Token opcional. | GET de la URL raw (con token si es repo privado). |
+| `webindex` | `scanWebIndex()` ([L1295](syosetu-wct-reader.user.js#L1295)) | Descarga una página-índice y detecta enlaces a capítulos por la URL, el texto, el host externo o el encabezado de su sección (`Arc N`, `Volume N \| Arc N`). | Descarga cada capítulo y extrae el contenedor con `htmlToContent` (selector configurable o heurística). |
+| `template` | no tiene escáner; `templateUrl()` ([L1444](syosetu-wct-reader.user.js#L1444)) | No guarda docs: arma la URL de cada episodio con `{arc}`, `{ch}`, `{CH}`, `{ep}`, `{ncode}`, `{kind}`. | Descarga esa URL como HTML y extrae con `selector`/`titleSelector`. |
+| `covers` | `parseCoverList()` + `scanCovers()` ([L1397](syosetu-wct-reader.user.js#L1397), [L1421](syosetu-wct-reader.user.js#L1421)) | Lista pegado (`6 = https://…/arc6.jpg`) o URL a `.txt`/JSON; también `https://…` por línea. Sólo crea docs de imagen `img\|N`. | `arcImageURL()` descarga/usa la URL. |
 
-`scanSource(src)` ([L1382](syosetu-wct-reader.user.js#L1382)) despacha al
+#### Sitio web con índice (`webindex`): cómo elige los enlaces
+
+`scanWebIndex()` ([L1295](syosetu-wct-reader.user.js#L1295)) decide qué enlaces son capítulos así:
+
+1. **Zona**: toda la página o, si hay `cfg.listSel` (selector CSS), sólo los
+   enlaces dentro de lo que marque ese selector.
+2. **Enlaces que se conservan**:
+   - si hay `cfg.filter` (uno o varios textos separados por comas), los que
+     contengan alguno;
+   - si no, detección automática: entre los enlaces del mismo sitio que parecen
+     capítulos (fuera de `nav/header/footer` cuando es posible), elige la
+     carpeta **más profunda** que reúna al menos el 80 % (p. ej.
+     `/novela/rezero`, o `/arc` en un sitio con una carpeta por arco) y descarta
+     las direcciones menos profundas que un capítulo típico (índices de arco).
+     Si la zona elegida a mano no tiene enlaces «de capítulo», se toman todos
+     los suyos.
+3. **Exclusiones**: se quitan los que contengan algún texto de `cfg.exclude`.
+
+Todo esto se configura sin tocar código en *Opciones avanzadas* del formulario
+o con ✎ en una fuente ya creada.
+
+`scanSource(src)` ([L1433](syosetu-wct-reader.user.js#L1433)) despacha al
 escáner según el tipo. Los escáneres llaman a `buildDocs` y a
 `DB.replaceDocs(src.id, docs)`, que limpia docs+content de esa fuente y
 escribe en tandas de 200.
 
-`ensurePermission(handle, ask)` ([L1181](syosetu-wct-reader.user.js#L1181))
+`ensurePermission(handle, ask)` ([L1198](syosetu-wct-reader.user.js#L1198))
 consulta/requesta permiso de lectura; si falta y no se concede lanza
 `NeedPermission`, que la UI del capítulo sabe mostrar con un botón «Permitir
 acceso».
@@ -488,28 +509,28 @@ las marcas 📚 y vuelve a llamar a `markAvailable()`.
 
 #### Saneado y conversión a HTML
 
-- `sanitize(html)` ([L1403](syosetu-wct-reader.user.js#L1403)): parsea con
+- `sanitize(html)` ([L1454](syosetu-wct-reader.user.js#L1454)): parsea con
   `DOMParser`, elimina por completo `SCRIPT`, `STYLE`, `IFRAME`, `OBJECT`,
   `EMBED`, `FORM`, `INPUT`, `BUTTON`, `NOSCRIPT`, `TEMPLATE`, `SVG`, `LINK`,
   `META`. Sólo admite las etiquetas de `ALLOWED`; las demás se sustituyen por
   sus hijos. De atributos sólo deja `href` en `<a>` (http/https), `src` en
   `<img>` (http/https/data:image) y `alt` en `<img>`. Pone `target=_blank` y
   `rel=noopener noreferrer` a los enlaces y `loading=lazy` a las imágenes.
-- `mdInline(s)` / `mdToHtml(md)` ([L1425](syosetu-wct-reader.user.js#L1425), [L1437](syosetu-wct-reader.user.js#L1437)):
+- `mdInline(s)` / `mdToHtml(md)` ([L1476](syosetu-wct-reader.user.js#L1476), [L1488](syosetu-wct-reader.user.js#L1488)):
   Markdown limitado: encabezados `#`–`######`, párrafos, listas `- * +` y
   numeradas, citas `>`, `---`, imágenes, enlaces, autollenlaces `<https://…>`,
   negrita, cursiva, tachado `~~…~~`, saltos con dos espacios finales. No es
   CommonMark completo.
-- `txtToHtml(t)` ([L1456](syosetu-wct-reader.user.js#L1456)): si no hay líneas
+- `txtToHtml(t)` ([L1507](syosetu-wct-reader.user.js#L1507)): si no hay líneas
   en blanco, cada línea es un `<p>`; si las hay, separa bloques por líneas
   vacías y convierte saltos simples en `<br>`.
-- `htmlToContent(html, selector)` ([L1463](syosetu-wct-reader.user.js#L1463)):
+- `htmlToContent(html, selector)` ([L1514](syosetu-wct-reader.user.js#L1514)):
   quita `script/style/nav/header/footer/form/button`. Si hay `selector` y
   existe, usa ese elemento. Si no, busca el contenedor con más texto en `<p>`
   hijos directos (al menos 3) o cae a `.entry-content, article .content,
   article, main, #novel_honbun` y, en último caso, `body`.
 
-#### PDF ([L1480](syosetu-wct-reader.user.js#L1480)–[L1656](syosetu-wct-reader.user.js#L1656))
+#### PDF ([L1531](syosetu-wct-reader.user.js#L1531)–[L1707](syosetu-wct-reader.user.js#L1707))
 
 - `pdfOpen(data)` usa `pdfjsLib` (vía `getPdfLib()`) con
   `isEvalSupported: false`.
@@ -522,7 +543,7 @@ las marcas 📚 y vuelve a llamar a `markAvailable()`.
   párrafos. La página convierte los párrafos formados sólo por `*※` en el
   separador `※ ※ ※`.
 - `pdfToParagraphs(data)`: recorre todas las páginas y devuelve párrafos.
-- `pdfExtractPart(data, part, learn)` ([L1590](syosetu-wct-reader.user.js#L1590)):
+- `pdfExtractPart(data, part, learn)` ([L1641](syosetu-wct-reader.user.js#L1641)):
   para compilaciones. Busca primero un índice interno en las primeras 6
   páginas (`Chapter N: título ... página`), y si no lo encuentra escanea
   todas las páginas buscando encabezados con `parseHead`. Llama a `learn`
@@ -532,28 +553,28 @@ las marcas 📚 y vuelve a llamar a `markAvailable()`.
   ese encabezado y el siguiente (quitando la línea del encabezado), elimina
   cabeceras/pies repetidos y números de página, y devuelve `{ paras, title }`.
 
-#### EPUB ([L1657](syosetu-wct-reader.user.js#L1657)–[L1819](syosetu-wct-reader.user.js#L1819))
+#### EPUB ([L1708](syosetu-wct-reader.user.js#L1708)–[L1870](syosetu-wct-reader.user.js#L1870))
 
 No usa ninguna librería ZIP externa; implementa lo necesario:
 
-- `zipOpen(src)` ([L1658](syosetu-wct-reader.user.js#L1658)): localiza el
+- `zipOpen(src)` ([L1709](syosetu-wct-reader.user.js#L1709)): localiza el
   directorio central del ZIP (firma EOCD), recorre sus entradas y expone
   `has`, `bytes`, `text`. Soporta método 0 (almacenado) y método 8
   (`deflate-raw` con `DecompressionStream`). Sólo descomprime lo que se pide.
-- `epubOpen(raw)` ([L1697](syosetu-wct-reader.user.js#L1697)): lee
+- `epubOpen(raw)` ([L1748](syosetu-wct-reader.user.js#L1748)): lee
   `META-INF/container.xml` → OPF → `manifest` y `spine`; construye el índice
   `toc` (EPUB3 `nav` o EPUB2 `toc.ncx`), guardando para cada entrada
   `{ label, arc, path, frag }`. El arco del padre se propaga a los hijos.
-- `epubSlice(ep, from, to)` ([L1752](syosetu-wct-reader.user.js#L1752)): junta
+- `epubSlice(ep, from, to)` ([L1803](syosetu-wct-reader.user.js#L1803)): junta
   el HTML de las secciones del `spine` desde `from` (respetando `#frag`) hasta
   `to` sin incluirlo; incrusta las imágenes internas como `data:` base64.
-- `epubExtract(raw, part, learn)` ([L1785](syosetu-wct-reader.user.js#L1785)):
+- `epubExtract(raw, part, learn)` ([L1836](syosetu-wct-reader.user.js#L1836)):
   sin `part` devuelve el libro entero. Con `part`, obtiene encabezados del TOC
   (o, si hay menos de 2, del primer `h1/h2/h3/title` de cada archivo del
   spine), filtra por arco, elige con `chooseHead`, recorta desde la entrada
   elegida hasta la siguiente del TOC (sea del tipo que sea) y quita el
   encabezado repetido del principio. Devuelve `{ html, title }`.
-- `epubHead(entry)` ([L1745](syosetu-wct-reader.user.js#L1745)): quita el
+- `epubHead(entry)` ([L1796](syosetu-wct-reader.user.js#L1796)): quita el
   prefijo «Arc N,» de la etiqueta y la pasa a `parseHead`.
 
 #### Margen de los lectores
@@ -565,7 +586,7 @@ título del capítulo, y `getPdfLib()` comprueba `pdfjsLib` global.
 ### 7.6 Compilaciones: `chooseHead`
 
 Un mismo archivo (PDF, EPUB, Markdown, HTML o TXT) puede traer varios
-capítulos. `chooseHead(heads, part)` ([L1560](syosetu-wct-reader.user.js#L1560))
+capítulos. `chooseHead(heads, part)` ([L1611](syosetu-wct-reader.user.js#L1611))
 elige el correcto, en este orden:
 
 1. **Sección elegida a mano** (`part.section` = `secId(h)`): coincidencia
@@ -588,19 +609,19 @@ elige el correcto, en este orden:
    `.sections` lleva la lista de `{ id, label, title }` para que la UI (si el
    vínculo es manual) pida elegir una sección.
 
-`parseHead(text)` ([L1539](syosetu-wct-reader.user.js#L1539)) reconoce
+`parseHead(text)` ([L1590](syosetu-wct-reader.user.js#L1590)) reconoce
 encabezados `Chapter N[A-Z]?: título`, `Interlude`, `Intermission`,
 `Prologue`, `Epilogue`, `Appendix`, `Curtain's Close`, `Side Story`, `Extra`.
 `headType` los clasifica en `ch`, `inter`, `finale`, `extra`, `prologue` o
 `side`.
 
-`htmlExtractPart(html, part)` ([L1820](syosetu-wct-reader.user.js#L1820)) es
+`htmlExtractPart(html, part)` ([L1871](syosetu-wct-reader.user.js#L1871)) es
 el equivalente para HTML/Markdown/TXT: busca `h1–h4`, `p` y `strong` (si el
 `strong` es todo el texto de su párrafo) de hasta 160 caracteres, los pasa por
 `parseHead`, elige con `chooseHead` y concatena los hermanos superiores hasta
 el siguiente encabezado.
 
-`episodePart(title, n, eplist)` ([L2179](syosetu-wct-reader.user.js#L2179))
+`episodePart(title, n, eplist)` ([L2230](syosetu-wct-reader.user.js#L2230))
 arma el objeto `part` que consumen los anteriores:
 `{ kind, num, prevNum, afterIdx, titleEn() }`; `prevChapterNum()` calcula el
 último capítulo numerado del arco antes de `n`. Para no repetir llamadas a
@@ -610,12 +631,12 @@ Google, `titleEnOf()` y `toJaMany()` cachean en GM (`ten:hash` y `tja:hash`).
 
 | Función | Línea | Qué hace |
 |---|---|---|
-| `loadRaw(src, doc, binary)` | [L1846](syosetu-wct-reader.user.js#L1846) | Obtiene el contenido de **un** doc: `doc.file` (abierto a mano) → copia en `content` (`local`) → handle de carpeta (`folder`) → `http()` GET (`github` con cabeceras). Devuelve texto o `ArrayBuffer`. |
-| `loadBlob(src, doc)` | [L1865](syosetu-wct-reader.user.js#L1865) | Lo mismo pero devuelve un `Blob`; imprescindible para leer un EPUB por partes. |
-| `readDoc(src, doc, part)` | [L1897](syosetu-wct-reader.user.js#L1897) | Lee el formato adecuado, extrae la parte pedida si es compilación, sanea, limpia el título, añade la ilustración del doc si la hay y devuelve `{ html, title }`. Si no queda texto ni imagen lanza `El archivo no tiene texto legible`. |
-| `learnCover(doc)` | [L1879](syosetu-wct-reader.user.js#L1879) | Callback para compilaciones: al ver los encabezados aprendidos guarda en el doc `{ cover: {arco:[mín,máx]}, multiArc:[…] }` para no releer el archivo en próximas visitas y poder marcarlo en el índice. |
-| `cleanSourceTitle(t)` | [L1936](syosetu-wct-reader.user.js#L1936) | Extrae el título bonito de «Arc 5, Chapter 14 – “The Sword Demon”». |
-| `originalPage(src, doc)` | [L2046](syosetu-wct-reader.user.js#L2046) | Devuelve la página pública del capítulo (campo `page`, URL de plantilla o blob de GitHub) para el enlace «Leer en su sitio». |
+| `loadRaw(src, doc, binary)` | [L1897](syosetu-wct-reader.user.js#L1897) | Obtiene el contenido de **un** doc: `doc.file` (abierto a mano) → copia en `content` (`local`) → handle de carpeta (`folder`) → `http()` GET (`github` con cabeceras). Devuelve texto o `ArrayBuffer`. |
+| `loadBlob(src, doc)` | [L1916](syosetu-wct-reader.user.js#L1916) | Lo mismo pero devuelve un `Blob`; imprescindible para leer un EPUB por partes. |
+| `readDoc(src, doc, part)` | [L1948](syosetu-wct-reader.user.js#L1948) | Lee el formato adecuado, extrae la parte pedida si es compilación, sanea, limpia el título, añade la ilustración del doc si la hay y devuelve `{ html, title }`. Si no queda texto ni imagen lanza `El archivo no tiene texto legible`. |
+| `learnCover(doc)` | [L1930](syosetu-wct-reader.user.js#L1930) | Callback para compilaciones: al ver los encabezados aprendidos guarda en el doc `{ cover: {arco:[mín,máx]}, multiArc:[…] }` para no releer el archivo en próximas visitas y poder marcarlo en el índice. |
+| `cleanSourceTitle(t)` | [L1987](syosetu-wct-reader.user.js#L1987) | Extrae el título bonito de «Arc 5, Chapter 14 – “The Sword Demon”». |
+| `originalPage(src, doc)` | [L2097](syosetu-wct-reader.user.js#L2097) | Devuelve la página pública del capítulo (campo `page`, URL de plantilla o blob de GitHub) para el enlace «Leer en su sitio». |
 
 `readDoc` despacha:
 
@@ -633,29 +654,29 @@ Al final `sanitize`, saca el primer encabezado si parece título, añade
 ### 7.8 Índice completo y arcos
 
 - `fetchDocument(url)` usa `fetch` normal (con cookies) y `DOMParser`.
-- `getEpList(needN)` ([L1949](syosetu-wct-reader.user.js#L1949)) cachea en
+- `getEpList(needN)` ([L2000](syosetu-wct-reader.user.js#L2000)) cachea en
   `eplist:ncode` `{ max, items:[{n,title}], at }`. Si la caché existe y llega
   al episodio pedido, la usa; si no, lee todas las páginas (`?p=N`, 3 a la
   vez) extrayendo sólo episodios. Sirve para contar interludios/finales.
-- `getFullIndex({have,onProgress})` ([L1968](syosetu-wct-reader.user.js#L1968))
+- `getFullIndex({have,onProgress})` ([L2019](syosetu-wct-reader.user.js#L2019))
   cachea `fullidx:ncode` `{ items, at }` con TTL de 6 h (`FULLIDX_TTL`).
   Reutiliza si está fresco y contiene los episodios `have`. Si no, descarga
   todas las páginas (3 en paralelo, informando progreso), deduplica
   encabezados repetidos (`dedupeHeads`), guarda los items
   `{type,title,href,n,date,edited}` y actualiza también `eplist:ncode`.
-- `arcGroups(items)` ([L1986](syosetu-wct-reader.user.js#L1986)): agrupa en
+- `arcGroups(items)` ([L2037](syosetu-wct-reader.user.js#L2037)): agrupa en
   arcos. Un encabezado de tipo arco (`第N章『…』`, `parseTitle → kind 'arc'`)
   abre un grupo nuevo; todo lo que va desde ese encabezado hasta el siguiente
   pertenece a ese grupo, incluidas las historias paralelas publicadas
   entretanto. Antes del primer arco se crea el grupo 1 si hace falta. Cada
   grupo lleva `{arc, ja, items, count, first, last, from, to}`.
-- `arcOfEpisode(n)` ([L2002](syosetu-wct-reader.user.js#L2002)) busca el arco
+- `arcOfEpisode(n)` ([L2053](syosetu-wct-reader.user.js#L2053)) busca el arco
   de un episodio en la caché `fullidx:ncode`; devuelve `null` si aún no se
   cargó el índice completo.
 
 ### 7.9 Portadas de arco
 
-`arcImageURL(n)` ([L2011](syosetu-wct-reader.user.js#L2011)) resuelve la
+`arcImageURL(n)` ([L2062](syosetu-wct-reader.user.js#L2062)) resuelve la
 portada con esta prioridad:
 
 1. Ajuste manual en GM `arcimg:ncode` → `{ url }`, `{ local:true }` (blob en
@@ -666,13 +687,13 @@ portada con esta prioridad:
    `http()`; se devuelve un object URL o data URL.
 3. `arcImgCache` (Map n → promesa/URL) evita repetir el trabajo en la página.
 
-`fillArcImages(scope)` ([L2036](syosetu-wct-reader.user.js#L2036)) rellena
+`fillArcImages(scope)` ([L2087](syosetu-wct-reader.user.js#L2087)) rellena
 todos los `[data-arcimg]` del ámbito y oculta los vacíos. La página de índice
 permite fijar la portada a mano (archivo, URL, automática o sin imagen).
 
 ### 7.10 Candidatos de fuente para un episodio
 
-`findCandidates(title, n)` ([L2060](syosetu-wct-reader.user.js#L2060)) es el
+`findCandidates(title, n)` ([L2111](syosetu-wct-reader.user.js#L2111)) es el
 corazón del emparejamiento. Sólo consulta el índice (docs), no abre archivos.
 
 1. Ordena las fuentes activas por prioridad. Si hay vínculo manual
@@ -706,16 +727,16 @@ Devuelve `[{ src, doc, manual?, section? }]`.
 
 ### 7.11 Disponibilidad en el índice, búsqueda e idioma
 
-- `availableRanges()` ([L2201](syosetu-wct-reader.user.js#L2201)): rangos de
+- `availableRanges()` ([L2252](syosetu-wct-reader.user.js#L2252)): rangos de
   compilaciones de fuentes activas (`{id, arc, from, to, name}`), usando
   `cover` si existe. Excluye el rango genérico 0–99999.
-- `availableKeys()` ([L2214](syosetu-wct-reader.user.js#L2214)): `Map
+- `availableKeys()` ([L2265](syosetu-wct-reader.user.js#L2265)): `Map
   keyStr → [nombres de fuente]` leído del índice de claves de IndexedDB (sin
   cargar registros completos).
-- `searchDocs(query)` ([L2226](syosetu-wct-reader.user.js#L2226)): busca por
+- `searchDocs(query)` ([L2277](syosetu-wct-reader.user.js#L2277)): busca por
   palabras (todas deben aparecer) en ruta + etiqueta de las fuentes activas,
   ignorando imágenes; devuelve hasta 200 resultados para el buscador manual.
-- `detectLang(text)` ([L2241](syosetu-wct-reader.user.js#L2241)): detección
+- `detectLang(text)` ([L2292](syosetu-wct-reader.user.js#L2292)): detección
   aproximada con los primeros 6000 caracteres: proporción de CJK (>20 % → `ja`
   si hay kana, si no `zh`), hangul → `ko`, cirílico → `ru`; para alfabeto
   latino usa listas de palabras frecuentes de `en, es, pt, fr, it, de` y
@@ -726,8 +747,8 @@ Devuelve `[{ src, doc, manual?, section? }]`.
 
 ## 8. Controlador de traducción por partes
 
-Sección [L2263](syosetu-wct-reader.user.js#L2263)–[L2351](syosetu-wct-reader.user.js#L2351).
-`makeTranslator(o)` ([L2287](syosetu-wct-reader.user.js#L2287)) es una pequeña
+Sección [L2314](syosetu-wct-reader.user.js#L2314)–[L2402](syosetu-wct-reader.user.js#L2402).
+`makeTranslator(o)` ([L2338](syosetu-wct-reader.user.js#L2338)) es una pequeña
 máquina de estados reutilizada por la traducción automática del capítulo y
 por la traducción de una fuente propia.
 
@@ -784,7 +805,7 @@ los callbacks de la página de capítulo.
 
 ## 9. Estilos
 
-Sección [L2352](syosetu-wct-reader.user.js#L2352)–[L2697](syosetu-wct-reader.user.js#L2697).
+Sección [L2403](syosetu-wct-reader.user.js#L2403)–[L2760](syosetu-wct-reader.user.js#L2760).
 Todo el CSS está en un único `GM_addStyle` de plantilla literal. **No se deben
 insertar comentarios JS dentro de esa plantilla**: se pintarían como texto.
 Los comentarios propios del CSS (`/* Barra superior */`, etc.) sí son parte
@@ -814,27 +835,27 @@ Grupos del CSS (comentarios dentro de la plantilla):
 
 | Grupo | Línea |
 |---|---|
-| Barra superior | [L2394](syosetu-wct-reader.user.js#L2394) |
-| Hero (índice) | [L2404](syosetu-wct-reader.user.js#L2404) |
-| Toggle de tema | [L2411](syosetu-wct-reader.user.js#L2411) |
-| Secciones / Phases | [L2420](syosetu-wct-reader.user.js#L2420) |
-| Resumen | [L2440](syosetu-wct-reader.user.js#L2440) |
-| Recent posts / toolbar | [L2448](syosetu-wct-reader.user.js#L2448) |
-| Capítulo | [L2465](syosetu-wct-reader.user.js#L2465) |
-| Fuentes propias | [L2549](syosetu-wct-reader.user.js#L2549) |
-| Vista Raw | [L2556](syosetu-wct-reader.user.js#L2556) |
-| Anuncios de syosetu | [L2608](syosetu-wct-reader.user.js#L2608) |
-| Apoyo a la traducción original | [L2615](syosetu-wct-reader.user.js#L2615) |
-| Flotantes | [L2622](syosetu-wct-reader.user.js#L2622) |
-| Panel «Opciones de lectura» | [L2629](syosetu-wct-reader.user.js#L2629) |
-| Aplicación de las opciones al texto | [L2654](syosetu-wct-reader.user.js#L2654) |
-| Panel de ajustes | [L2674](syosetu-wct-reader.user.js#L2674) |
+| Barra superior | [L2445](syosetu-wct-reader.user.js#L2445) |
+| Hero (índice) | [L2455](syosetu-wct-reader.user.js#L2455) |
+| Toggle de tema | [L2462](syosetu-wct-reader.user.js#L2462) |
+| Secciones / Phases | [L2471](syosetu-wct-reader.user.js#L2471) |
+| Resumen | [L2491](syosetu-wct-reader.user.js#L2491) |
+| Recent posts / toolbar | [L2499](syosetu-wct-reader.user.js#L2499) |
+| Capítulo | [L2516](syosetu-wct-reader.user.js#L2516) |
+| Fuentes propias | [L2600](syosetu-wct-reader.user.js#L2600) |
+| Vista Raw | [L2607](syosetu-wct-reader.user.js#L2607) |
+| Anuncios de syosetu | [L2671](syosetu-wct-reader.user.js#L2671) |
+| Apoyo a la traducción original | [L2678](syosetu-wct-reader.user.js#L2678) |
+| Flotantes | [L2685](syosetu-wct-reader.user.js#L2685) |
+| Panel «Opciones de lectura» | [L2692](syosetu-wct-reader.user.js#L2692) |
+| Aplicación de las opciones al texto | [L2717](syosetu-wct-reader.user.js#L2717) |
+| Panel de ajustes | [L2737](syosetu-wct-reader.user.js#L2737) |
 
 ---
 
 ## 10. Esqueleto común
 
-Sección [L2698](syosetu-wct-reader.user.js#L2698)–[L3079](syosetu-wct-reader.user.js#L3079).
+Sección [L2761](syosetu-wct-reader.user.js#L2761)–[L3142](syosetu-wct-reader.user.js#L3142).
 
 ### 10.1 Bootstrap de la página
 
@@ -857,7 +878,7 @@ Al llegar a esta sección (no al final del archivo) se ejecuta:
 Después se definen `placeAds`, la barra lateral, las opciones de lectura,
 `buildRopts`, `shell` y `status()`.
 
-### 10.2 Anuncios: `placeAds()` ([L2754](syosetu-wct-reader.user.js#L2754))
+### 10.2 Anuncios: `placeAds()` ([L2817](syosetu-wct-reader.user.js#L2817))
 
 - Toma los `.c-ad` de la página original que no estén dentro de `#wct-root`.
 - Los `c-ad--leaderboard` van al hueco `top`; el primero del resto al `mid`;
@@ -877,7 +898,7 @@ Después se definen `placeAds`, la barra lateral, las opciones de lectura,
   `ResizeObserver`, `resize` y un intervalo de 700 ms; `checkEmpty` corre
   cada 2 s.
 
-### 10.3 Barra lateral: `buildSidebar(haveNums)` ([L2856](syosetu-wct-reader.user.js#L2856))
+### 10.3 Barra lateral: `buildSidebar(haveNums)` ([L2919](syosetu-wct-reader.user.js#L2919))
 
 Se muestra si `S.sidebar`:
 
@@ -902,7 +923,7 @@ Se muestra si `S.sidebar`:
 
 ### 10.4 Opciones de lectura
 
-La constante `RO` ([L2918](syosetu-wct-reader.user.js#L2918)) declara:
+La constante `RO` ([L2981](syosetu-wct-reader.user.js#L2981)) declara:
 
 - `keys`: `size, font, leading, spacing, tracking, align, images, titles`.
 - `values`: valores válidos de cada uno.
@@ -918,19 +939,19 @@ Funciones:
 
 | Función | Línea | Qué hace |
 |---|---|---|
-| `roGet()` | [L2942](syosetu-wct-reader.user.js#L2942) | Devuelve una copia normalizada de `S.reader` (cae a los valores por defecto si hay valores desconocidos). |
-| `roPreset(name)` / `roMatch(r)` | 2950–2951 | Crear un preset y detectar cuál cumple el estado actual (o `'custom'`). |
-| `roLoadFont(f)` | [L2952](syosetu-wct-reader.user.js#L2952) | Inyecta la hoja de fuentes de una sola vez (`link[data-wct-font]`). |
-| `roMarkImages()` | [L2957](syosetu-wct-reader.user.js#L2957) | Aplica `.wct-blurimg` a todas o sólo a la primera imagen según `images` (`show`/`first`/`all`). |
-| `applyView()` | [L2965](syosetu-wct-reader.user.js#L2965) | Pinta EL ESTADO GLOBAL: tema claro, `--wct-fs`, `--wct-lh`, `data-*` de lectura, carga de fuente, imágenes, ancho, clases `mode-*` y `hide-titles`. Se llama al arrancar y tras cambiar ajustes. |
-| `status(msg, isErr)` | [L2981](syosetu-wct-reader.user.js#L2981) | Mensaje breve flotante `.wct-status` (se usa para «Cargando índice…», errores de fuentes, etc.). |
-| `buildRopts(panel)` | [L2987](syosetu-wct-reader.user.js#L2987) | Construye el panel «Opciones de lectura»: presets, tamaño, fuente, ajuste fino, anti-spoilers y tema. Cablea clics, sincronización de botones, reset, Escape, cierre al pulsar fuera y revelado de imágenes borrosas; un `MutationObserver` vuelve a marcar imágenes nuevas. |
+| `roGet()` | [L3005](syosetu-wct-reader.user.js#L3005) | Devuelve una copia normalizada de `S.reader` (cae a los valores por defecto si hay valores desconocidos). |
+| `roPreset(name)` / `roMatch(r)` | 3013–3014 | Crear un preset y detectar cuál cumple el estado actual (o `'custom'`). |
+| `roLoadFont(f)` | [L3015](syosetu-wct-reader.user.js#L3015) | Inyecta la hoja de fuentes de una sola vez (`link[data-wct-font]`). |
+| `roMarkImages()` | [L3020](syosetu-wct-reader.user.js#L3020) | Aplica `.wct-blurimg` a todas o sólo a la primera imagen según `images` (`show`/`first`/`all`). |
+| `applyView()` | [L3028](syosetu-wct-reader.user.js#L3028) | Pinta EL ESTADO GLOBAL: tema claro, `--wct-fs`, `--wct-lh`, `data-*` de lectura, carga de fuente, imágenes, ancho, clases `mode-*` y `hide-titles`. Se llama al arrancar y tras cambiar ajustes. |
+| `status(msg, isErr)` | [L3044](syosetu-wct-reader.user.js#L3044) | Mensaje breve flotante `.wct-status` (se usa para «Cargando índice…», errores de fuentes, etc.). |
+| `buildRopts(panel)` | [L3050](syosetu-wct-reader.user.js#L3050) | Construye el panel «Opciones de lectura»: presets, tamaño, fuente, ajuste fino, anti-spoilers y tema. Cablea clics, sincronización de botones, reset, Escape, cierre al pulsar fuera y revelado de imágenes borrosas; un `MutationObserver` vuelve a marcar imágenes nuevas. |
 
 `isLightTheme()` considera `light` o `system` con
 `prefers-color-scheme: light`; un listener de `matchMedia` reaplica cuando
 cambia el sistema.
 
-### 10.5 `shell(innerHTML, brandText)` ([L3051](syosetu-wct-reader.user.js#L3051))
+### 10.5 `shell(innerHTML, brandText)` ([L3114](syosetu-wct-reader.user.js#L3114))
 
 Es el esqueleto HTML común de índice y capítulo:
 
@@ -953,8 +974,8 @@ de lectura.
 
 ## 11. Panel de ajustes
 
-Sección [L3080](syosetu-wct-reader.user.js#L3080)–[L3410](syosetu-wct-reader.user.js#L3410).
-`buildSettings(modal)` ([L3105](syosetu-wct-reader.user.js#L3105)) construye el
+Sección [L3143](syosetu-wct-reader.user.js#L3143)–[L3619](syosetu-wct-reader.user.js#L3619).
+`buildSettings(modal)` ([L3168](syosetu-wct-reader.user.js#L3168)) construye el
 formulario y le asocia toda la lógica.
 
 ### 11.1 Campos
@@ -991,13 +1012,17 @@ atributo `data-provider` del `.wct-panel`.
 
 | Pieza | Línea | Qué hace |
 |---|---|---|
-| `renderSourceList()` | [L3257](syosetu-wct-reader.user.js#L3257) | Pinta cada fuente con nº de orden, nombre, tipo, idioma, política, contador de docs y botones ↑ ↓ Activar/Desactivar ✎ ⟳ 🗑. |
-| `field(n)` | 3252 | Lee el campo `[data-f=n]` del tipo de fuente seleccionado (o de los campos comunes del alta). |
-| `fillSource(src, btn, isNew)` | [L3279](syosetu-wct-reader.user.js#L3279) | Ejecuta el escáner correcto (carpeta vinculada, carpeta local, u otro `scanSource`), muestra mensajes de progreso/resultado y devuelve el resultado o `null`. |
-| `[data-s="src-add"]` | 3306 | Valida URL/repositorio, crea el objeto fuente con `id: 's'+Date.now().toString(36)`, lo escanea, lo añade a `S.sources`, activa `useSources`, guarda y recarga la lista. |
-| `[data-sa]` | 3337 | `up`/`down` reordenan (prioridad), `toggle`, `refresh` reescanea, `del` pide confirmación y borra con `DB.clearSource`, `edit` muestra un textarea para la lista de portadas. |
+| `renderSourceList()` | [L3329](syosetu-wct-reader.user.js#L3329) | Pinta cada fuente con nº de orden, nombre, tipo, idioma, política, contador de docs y botones ↑ ↓ Activar/Desactivar ✎ ⟳ 🗑. |
+| `field(n)` | 3324 | Lee el campo `[data-f=n]` del tipo de fuente seleccionado (o de los campos comunes del alta). |
+| `fillSource(src, btn, isNew)` | [L3353](syosetu-wct-reader.user.js#L3353) | Ejecuta el escáner correcto (carpeta vinculada, carpeta local, u otro `scanSource`), muestra mensajes de progreso/resultado y devuelve el resultado o `null`. |
+| `[data-s="src-add"]` | 3492 | Valida URL/repositorio, crea el objeto fuente con `id: 's'+Date.now().toString(36)`, lo escanea, lo añade a `S.sources`, activa `useSources`, guarda y recarga la lista. |
+| `[data-sa]` | 3514 | `up`/`down` reordenan (prioridad), `toggle`, `refresh` reescanea, `del` pide confirmación y borra con `DB.clearSource`, `edit` muestra un textarea para la lista de portadas o, en `webindex`, las opciones del sitio con «Probar» y «Guardar y volver a escanear»; `export` copia la configuración. |
+| `formSource()` | [L3465](syosetu-wct-reader.user.js#L3465) | Lee el formulario «Añadir fuente» y devuelve `{ src }` o `{ error }`; lo usan «Añadir fuente» y «🔍 Probar». |
+| `previewSource(src, box, btn)` / `previewHTML(docs, r)` | [L3414](syosetu-wct-reader.user.js#L3414) / [L3388](syosetu-wct-reader.user.js#L3388) | «🔍 Probar»: escanea con un id temporal (`preview-…`), resume lo detectado (capítulos por arco con ejemplos, sin reconocer, portadas) y borra los docs temporales. Disponible para `http`, `github`, `catalog`, `webindex` y `covers`. |
+| `exportSource(s)` | [L3431](syosetu-wct-reader.user.js#L3431) | Botón ⇪: copia `{ wctSource:1, type, name, lang, policy, cfg }` en JSON al portapapeles, **sin el token** ni campos vacíos. |
+| `importSource(text)` | [L3439](syosetu-wct-reader.user.js#L3439) | «📋 Importar una configuración»: valida el JSON y sólo **rellena el formulario** (no añade ni escanea nada). Rechaza `folder`/`local` y tipos desconocidos; ignora `token`. |
 
-`addBackButton()` ([L3392](syosetu-wct-reader.user.js#L3392)): al pulsar «Ver
+`addBackButton()` ([L3601](syosetu-wct-reader.user.js#L3601)): al pulsar «Ver
 página original» se quita `wct-on`, se oculta `root` y se añade un botón fixed
 «✦ Volver a Witch Cult Reader» que restaura el lector.
 
@@ -1005,15 +1030,15 @@ página original» se quita `wct-on`, se oculta `root` y se añade un botón fix
 
 ## 12. Página de capítulo
 
-Sección [L3411](syosetu-wct-reader.user.js#L3411)–[L3939](syosetu-wct-reader.user.js#L3939).
+Sección [L3620](syosetu-wct-reader.user.js#L3620)–[L4148](syosetu-wct-reader.user.js#L4148).
 
 ### 12.1 Extraer el capítulo
 
-`paraData(p)` ([L3456](syosetu-wct-reader.user.js#L3456)): clona el párrafo,
+`paraData(p)` ([L3665](syosetu-wct-reader.user.js#L3665)): clona el párrafo,
 quita `<rt>`/`<rp>` (furigana) para el texto a traducir, guarda el
 `innerHTML` original, marca `img` y `blank`. `img` implica `text=''`.
 
-`extractChapter()` ([L3464](syosetu-wct-reader.user.js#L3464)):
+`extractChapter()` ([L3673](syosetu-wct-reader.user.js#L3673)):
 
 - `num = +mCh[2]` (nº de episodio en la URL).
 - Títulos: `.p-novel__title` / `.novel_subtitle` / primer trozo de
@@ -1030,7 +1055,7 @@ quita `<rt>`/`<rp>` (furigana) para el texto a traducir, guarda el
 
 ### 12.2 Pintar el capítulo
 
-`renderChapter()` ([L3494](syosetu-wct-reader.user.js#L3494)) hace, en orden:
+`renderChapter()` ([L3703](syosetu-wct-reader.user.js#L3703)) hace, en orden:
 
 1. `extractChapter()`, guarda `navPrev`/`navNext`, apunta `last:ncode = num`
    en GM (para «Continuar leyendo»).
@@ -1054,7 +1079,7 @@ quita `<rt>`/`<rp>` (furigana) para el texto a traducir, guarda el
 
 ### 12.3 Las tres vistas
 
-`view` empieza en `'mt'`; `setView(v)` ([L3686](syosetu-wct-reader.user.js#L3686))
+`view` empieza en `'mt'`; `setView(v)` ([L3895](syosetu-wct-reader.user.js#L3895))
 actualiza `view`, las clases `.view-source`/`.view-raw` de `root`, el selector
 del banner, `applyTitle()` y `applyMode()`.
 
@@ -1081,13 +1106,13 @@ fuente traducida → fuente → MT para `source`; subtítulo japonés para `raw`
   (`.wct-tr-inline .t`), `i=1` título del capítulo (actualiza `mtTitle` y el
   título de la pestaña si la vista es `mt`), resto `.t` + clase `has-t`.
   `resetTr()` limpia todo.
-- `newMT()` ([L3579](syosetu-wct-reader.user.js#L3579)): mata el traductor MT
+- `newMT()` ([L3788](syosetu-wct-reader.user.js#L3788)): mata el traductor MT
   anterior, actualiza la etiqueta del motor y crea
   `makeTranslator({items: lines, cacheKey: S.keepTr ? cacheKey() : null, sl:
   'ja', apply: fill, mark: pending, onState: drawBar si vista mt/raw})`.
 - `activeTC()` devuelve `srcTC` en `source`, `null` en `raw` y `mtTC` en `mt`.
 - **Armado**: `ARM = 'wct-tr-on'` en `sessionStorage`. `applyMode()`
-  ([L3596](syosetu-wct-reader.user.js#L3596)) no traduce nada si `!armed()`;
+  ([L3805](syosetu-wct-reader.user.js#L3805)) no traduce nada si `!armed()`;
   al pulsar «Traducir» se ejecuta `arm(true)` cuando el modo no es manual.
   Consecuencia práctica: aunque elijas «Todo al abrir» o «Al ir leyendo», la
   primera vez hay que pulsar el botón; después esos modos actúan solos en los
@@ -1097,7 +1122,7 @@ fuente traducida → fuente → MT para `source`; subtítulo japonés para `raw`
   fuente `asis` → espera botón; `cleared` → espera botón; sin armar → espera
   botón; `trMode==='auto'` → `tc.all()`; `'scroll'` → `startLazy(tc)` (título
   siempre + párrafos visibles con margen de 900 px); `'manual'` → no pide.
-- `drawBar(st)` ([L3612](syosetu-wct-reader.user.js#L3612)) pinta la barra
+- `drawBar(st)` ([L3821](syosetu-wct-reader.user.js#L3821)) pinta la barra
   (motor, idioma, modo, progreso, espera de Google, error, aviso de fuente
   «tal cual», botones Raw/Ver traducción, Quitar traducción, Detener,
   Traducir / Traducir el resto / Seguir traduciendo al leer). En `source` sin
@@ -1111,11 +1136,11 @@ fuente traducida → fuente → MT para `source`; subtítulo japonés para `raw`
     `S.mode==='orig'` y vista mt la pasa a `tr`; arma si el modo no es manual;
     en scroll arranca `lazy`, si no `all()`.
   - Detener → `arm(false)` + `pause()`.
-  - Quitar traducción → `clearTranslation()` ([L3647](syosetu-wct-reader.user.js#L3647)):
+  - Quitar traducción → `clearTranslation()` ([L3856](syosetu-wct-reader.user.js#L3856)):
     mata el traductor, borra la caché GM de este capítulo (MT) o de esta
     fuente, restaura los textos originales y deja todo listo para volver a
     traducir; marca `cleared=true` para no reanudar solo.
-- `retranslate(changed)` ([L3676](syosetu-wct-reader.user.js#L3676)): si
+- `retranslate(changed)` ([L3885](syosetu-wct-reader.user.js#L3885)): si
   cambiaron motor/glosario/modelo recrea MT y limpia; si hay fuente visible y
   cambió algo, la vuelve a leer (`showSource`); después `applyMode()`.
 
@@ -1127,11 +1152,11 @@ Variables locales: `srcHit` (candidato mostrado), `cands` (candidatos),
 - `getPart()`: para el episodio actual calcula `episodePart(subtitle, num,
   eplist)` (éste sólo si el título no es un capítulo normal); lo guarda en
   `partInfo`.
-- `drawBanner(note)` ([L3706](syosetu-wct-reader.user.js#L3706)): selector de
+- `drawBanner(note)` ([L3915](syosetu-wct-reader.user.js#L3915)): selector de
   candidatos + opción Raw, enlace «Leer en su sitio» si existe, botones
   «Mi fuente»/«Raw»/«🔍 Buscar archivo» y nota opcional. Si no hay
   candidatos, dice que no encontró el capítulo.
-- `showSource(hit, force)` ([L3720](syosetu-wct-reader.user.js#L3720)):
+- `showSource(hit, force)` ([L3929](syosetu-wct-reader.user.js#L3929)):
   1. `token = ++loadToken`, pone «Cargando tu fuente…».
   2. `readDoc(hit.src, hit.doc, part)` con la posible `section` elegida a mano.
   3. Si llegó otra carga mientras tanto (`token !== loadToken`) sale sin pintar.
@@ -1142,7 +1167,7 @@ Variables locales: `srcHit` (candidato mostrado), `cands` (candidatos),
      enlace a `originalPage`) y el recuadro de apoyo al sitio original.
   6. Si hay que traducir, `setupSourceTranslator(box, hit, sl, token)`; si no,
      mata `srcTC`. Si la vista es `source`, `applyMode()`.
-- `setupSourceTranslator(box, hit, sl, token)` ([L3750](syosetu-wct-reader.user.js#L3750)):
+- `setupSourceTranslator(box, hit, sl, token)` ([L3959](syosetu-wct-reader.user.js#L3959)):
   elige bloques `p, li, h1–h6, blockquote, figcaption` que no contengan otros
   bloques ni imágenes y tengan al menos dos letras (tras quitar URLs y
   «source url»). `all = [srcTitle, ...textos]`; `cacheKey = 'src:v2:' +
@@ -1151,7 +1176,7 @@ Variables locales: `srcHit` (candidato mostrado), `cands` (candidatos),
   que al aplicar envuelve el bloque una sola vez en `.st`/`.so` y escribe la
   traducción en `.st`; el índice 0 es el título. `srcEls` guarda `[k+1,
   bloque]` para el modo scroll (`always=[0]`).
-- `useCandidate(i, remember)` ([L3777](syosetu-wct-reader.user.js#L3777)):
+- `useCandidate(i, remember)` ([L3986](syosetu-wct-reader.user.js#L3986)):
   prueba primero `i` y luego los demás; por cada uno: `srcHit = cands[k]`,
   banner, vista `source`, `showSource`. Si funciona y `remember`, guarda
   `pick:ncode:n = doc.id`. Si falla:
@@ -1161,7 +1186,7 @@ Variables locales: `srcHit` (candidato mostrado), `cands` (candidatos),
   - el resto se acumula en `fails`.
   Al agotar todos: vuelve a `mt` y muestra un mensaje («ninguna compilación
   trae este episodio» o el primer error real).
-- `openFinder()` ([L3827](syosetu-wct-reader.user.js#L3827)): modal con
+- `openFinder()` ([L4036](syosetu-wct-reader.user.js#L4036)): modal con
   búsqueda por nombre/ruta (`searchDocs`, con `debounce` de 200 ms). Al elegir
   un resultado guarda `link:ncode:n = {id, section:''}` (vínculo manual), lo
   antepone a `cands` y lo muestra. Permite «Quitar vínculo manual» y «Abrir un
@@ -1191,19 +1216,19 @@ de versión de la clave (`ch:v2` / `src:v2` / `idx:`) o borra la caché.
 
 ## 13. Página de índice
 
-Sección [L3940](syosetu-wct-reader.user.js#L3940)–[L4299](syosetu-wct-reader.user.js#L4299).
+Sección [L4149](syosetu-wct-reader.user.js#L4149)–[L4508](syosetu-wct-reader.user.js#L4508).
 
 ### 13.1 Extracción y pintura inicial
 
-- `extractIndex(doc)` ([L3965](syosetu-wct-reader.user.js#L3965)): recorre
+- `extractIndex(doc)` ([L4174](syosetu-wct-reader.user.js#L4174)): recorre
   `.p-eplist__chapter-title, .chapter_title, a.p-eplist__subtitle,
   dd.subtitle > a`. Los enlaces son episodios `ep` con `{title, href, n,
   date, edited}` (fecha del bloque `.p-eplist__update/.long_update`, `edited`
   si aparece 改); el resto son encabezados `ch`. Si no encuentra nada, usa
   como respaldo todos los enlaces `^/ncode/N/?$`.
-- `totalPages(doc)` ([L3985](syosetu-wct-reader.user.js#L3985)): mayor `?p=N`
+- `totalPages(doc)` ([L4194](syosetu-wct-reader.user.js#L4194)): mayor `?p=N`
   de los paginadores; mínimo 1.
-- `renderIndex()` ([L3991](syosetu-wct-reader.user.js#L3991)):
+- `renderIndex()` ([L4200](syosetu-wct-reader.user.js#L4200)):
   - título, autor y resumen de la página (quita botones «leer más» y
     `続きを読む`, parte por líneas no vacías);
   - `items = extractIndex(document)`, `curPage` del parámetro `p`,
@@ -1219,12 +1244,12 @@ Sección [L3940](syosetu-wct-reader.user.js#L3940)–[L4299](syosetu-wct-reader.
 
 ### 13.2 Lista, índice completo y arcos
 
-- `trSrc(it)` ([L4044](syosetu-wct-reader.user.js#L4044)): texto que se traduce de un item: `inner` si
+- `trSrc(it)` ([L4253](syosetu-wct-reader.user.js#L4253)): texto que se traduce de un item: `inner` si
   `parseTitle` lo reconoce; `null` para encabezados de arco (se traducen por
   `ensureArcTranslations`); si no se reconoce, el título tal cual.
 - `rememberArcs(list)`: guarda en `arcja:ncode` los nombres japoneses de arco
   vistos (`parseTitle → kind 'arc'`).
-- `drawList(list)` ([L4058](syosetu-wct-reader.user.js#L4058)): recorre los
+- `drawList(list)` ([L4267](syosetu-wct-reader.user.js#L4267)): recorre los
   items y pinta:
   - encabezados `.wct-section-title` con `prefixLabel` + nombre del arco
     (`arcNameHTML`), y añade `<div class="wct-arc-img" data-arcimg="N">` para
@@ -1233,13 +1258,13 @@ Sección [L3940](syosetu-wct-reader.user.js#L3940)–[L4299](syosetu-wct-reader.
     enlace, etiqueta (`prefixLabel`), título con `data-k="e:…"` para la
     traducción, fecha y marca «(edit.)»;
   - llama a `fillArcImages(listEl)`.
-- `drawPager(all)` ([L4085](syosetu-wct-reader.user.js#L4085)): si `all` es
+- `drawPager(all)` ([L4294](syosetu-wct-reader.user.js#L4294)): si `all` es
   verdadero (p. ej. en vista de arco) no pinta paginador; si no, enlaces
   `?p=N`.
-- `drawArcNav(groups)` ([L4173](syosetu-wct-reader.user.js#L4173)): botones
+- `drawArcNav(groups)` ([L4382](syosetu-wct-reader.user.js#L4382)): botones
   numerados de arco. Sin grupos (aún no hay índice completo) usa los arcos de
   la caché `fullidx`, los nombres japoneses guardados y la tabla conocida.
-- `showArc(n)` ([L4184](syosetu-wct-reader.user.js#L4184)):
+- `showArc(n)` ([L4393](syosetu-wct-reader.user.js#L4393)):
   1. `arcView = n`, `drawAnime()` (oculta la sección de anime en vista de arco),
      estado «Cargando índice…».
   2. `getFullIndex({have, onProgress})`; si se cambió de arco mientras tanto,
@@ -1253,7 +1278,7 @@ Sección [L3940](syosetu-wct-reader.user.js#L3940)–[L4299](syosetu-wct-reader.
   6. `items = g.items`, `drawList`, `drawPager(true)`, quita 📚, vuelve a
      `markAvailable()`, traduce (si `autoTranslate`) o aplica la caché, y hace
      scroll hasta la barra de arcos.
-- `showAll()` ([L4234](syosetu-wct-reader.user.js#L4234)): vuelve a la página
+- `showAll()` ([L4443](syosetu-wct-reader.user.js#L4443)): vuelve a la página
   original (`pageItems`), oculta la cabecera de arco, redibuja y vuelve a
   marcar disponibilidad.
 - `hashArc()` lee `#arc=N`; `hashchange` llama a `showArc` o `showAll`. Al
@@ -1279,7 +1304,7 @@ Después borra `arcImgCache[n]` y repinta con `fillArcImages(root)`.
 - `applyCached(map)` recorre todos los `[data-k]`: `title` → título de la
   novela; `sumN` → `summary[N]`; `e:…`/`h:…` → el texto tras el prefijo.
 - `restoreOrig()` repone todos los textos originales.
-- `translateIndex(force)` ([L4153](syosetu-wct-reader.user.js#L4153)):
+- `translateIndex(force)` ([L4362](syosetu-wct-reader.user.js#L4362)):
   si `S.mode==='orig'` restaura y sale. Si no, toma el mapa (vacío si
   `force`), pide `ensureArcTranslations` para los encabezados de arco, reúne
   `[title, ...summary, ...items.map(trSrc)]`, calcula los textos únicos que
@@ -1294,7 +1319,7 @@ Después borra `arcImgCache[n]` y repinta con `fillArcImages(root)`.
 
 ### 13.5 Marcas 📚 y fuentes
 
-`markAvailable()` ([L4094](syosetu-wct-reader.user.js#L4094)):
+`markAvailable()` ([L4303](syosetu-wct-reader.user.js#L4303)):
 
 - Si hay fuentes activas, avisa con un banner si alguna no tiene docs
   indexados (`DB.countOf(src.id) === 0`) y ofrece abrir Ajustes.
@@ -1312,7 +1337,7 @@ web con más de un día (ver § 7.4) y vuelve a llamar a `markAvailable()`.
 
 ### 13.6 «¿Viste el anime?»
 
-`drawAnime()` ([L4244](syosetu-wct-reader.user.js#L4244)): si la novela no
+`drawAnime()` ([L4453](syosetu-wct-reader.user.js#L4453)): si la novela no
 tiene entradas en `ANIME_BY_NOVEL` o hay un arco abierto, oculta la sección.
 Si no, pinta una tarjeta por temporada (`season`) con la portada del arco
 (`data-arcimg`), el texto «Tras la temporada N» y el destino:
@@ -1343,7 +1368,7 @@ Al final, si `S.autoTranslate`, se llama a `translateIndex(false)`.
 
 ## 14. Arranque y errores
 
-Al final del archivo ([L4300](syosetu-wct-reader.user.js#L4300)):
+Al final del archivo ([L4509](syosetu-wct-reader.user.js#L4509)):
 
 ```js
 try {
